@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@justanother_potato · 5-Hub, 12-Occasion, 50-Brand Lookbook (≤ ₹3,000)</title>
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand-mark" href="/" onclick="go(event, '/')">
+          <span class="brand-dot"></span>
+          <div>
+            <div class="brand-handle">@justanother_potato</div>
+            <div class="brand-sub">5 HUBS · 12 OCCASIONS · 50 BRANDS · CAP ≤ ₹3,000</div>
+          </div>
+        </a>
+        <div class="top-nav">
+          <nav class="mode-switch" id="modeSwitch">
+            <button id="btnShop" onclick="nav('/')">Shop</button>
+            <button id="btnStores" onclick="nav('/stores')">50 Brands</button>
+            <button id="btnStudio" onclick="nav('/studio')">Manager Studio</button>
+          </nav>
+          <button id="btnCloset" class="closet-pill" onclick="nav('/closet')">♡ Closet <span class="closet-count" id="closetCount">0</span></button>
+        </div>
+      </div>
+    </header>
+    <main class="main-content" id="root"><div class="state-screen"><div class="loader-dot"></div><p class="muted">Loading storefront…</p></div></main>
+    <footer class="app-footer" id="footer"></footer>
+  </div>
+  <script>
+    const STUDIO_ALLOWED = !new URLSearchParams(location.search).has('public') && new URLSearchParams(location.search).get('studio') !== '0';
+    let DATA = null, PATH = location.pathname, TAB = 'Platforms', RUN_DATE = '';
+    let PERSONA = 'all', SEARCH = '', BUDGET = 'all', PIECES = 'all', PLATFORM = 'all', COVERAGE = 'all', LIMIT = 12, STORE_FILTER = '';
+    let REAL_VIEW = {}, RECEIPT_OPEN = {}, HOVER_PIN = {};
+    let WISHLIST = JSON.parse(localStorage.getItem('potato_closet_v1') || '{"outfits":[],"items":[]}');
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const inr = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
+    const normPlat = (n) => {
+      const s = String(n||'').trim().toLowerCase();
+      if (['amazon india','amazon fashion','amazon'].includes(s)) return 'amazon';
+      if (['flipkart','flipkart fashion'].includes(s)) return 'flipkart';
+      if (['newme','newme asia'].includes(s)) return 'newme';
+      if (["kushal's fashion jewellery",'kushals'].includes(s)) return 'kushals';
+      if (['accessorize london india','accessorize'].includes(s)) return 'accessorize';
+      return s;
+    };
+    const saveWish = () => { localStorage.setItem('potato_closet_v1', JSON.stringify(WISHLIST)); updateClosetBadge(); };
+    const updateClosetBadge = () => { const el = document.getElementById('closetCount'); if (el) el.textContent = WISHLIST.outfits.length + WISHLIST.items.length; };
+    const isOutfitSaved = (slug) => WISHLIST.outfits.includes(slug);
+    const isItemSaved = (iid) => WISHLIST.items.includes(iid);
+    function toggleSaveOutfit(e, slug) { if (e) e.stopPropagation(); WISHLIST.outfits = isOutfitSaved(slug) ? WISHLIST.outfits.filter(x=>x!==slug) : [...WISHLIST.outfits, slug]; saveWish(); render(); }
+    function toggleSaveItem(e, iid) { if (e) { e.preventDefault(); e.stopPropagation(); } WISHLIST.items = isItemSaved(iid) ? WISHLIST.items.filter(x=>x!==iid) : [...WISHLIST.items, iid]; saveWish(); render(); }
+    function nav(to) { if (to === '/studio' && !STUDIO_ALLOWED) to = '/'; PATH = to; history.pushState({}, '', to); window.scrollTo({ top: 0 }); render(); }
+    function go(e, to) { e.preventDefault(); nav(to); }
+    window.addEventListener('popstate', () => { PATH = location.pathname; render(); });
+
+    function renderInlineMd(raw) {
+      let s = esc(raw);
+      s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      s = s.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+      s = s.replace(/`([^`]+)`/g, '<code class="md-code">$1</code>');
+      s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a class="md-link" href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+      s = s.replace(/(?<!href="|">)(https?:\/\/[^\s|<)]+)/g, (u) => `<a class="md-link" href="${u}" target="_blank" rel="noopener noreferrer">${u.replace(/^https?:\/\//,'').slice(0,42)}${u.length>50?'…':''}</a>`);
+      return s;
+    }
+    function renderMd(md) {
+      if (!md) return '<p class="muted">No content available.</p>';
+      const lines = md.replace(/\r\n/g,'\n').split('\n'), out = []; let i = 0;
+      while (i < lines.length) {
+        const l = lines[i].trim(); if (!l) { i++; continue; }
+        if (l.startsWith('|') && i + 1 < lines.length && lines[i+1].trim().startsWith('|') && lines[i+1].includes('---')) {
+          const hs = l.slice(1,-1).split('|').map(c=>c.trim()); i += 2; const rs = [];
+          while (i < lines.length && lines[i].trim().startsWith('|')) { const raw = lines[i].trim(); rs.push((raw.endsWith('|')?raw.slice(1,-1):raw.slice(1)).split('|').map(c=>c.trim())); i++; }
+          out.push(`<div class="audit-table-wrap md-table-wrap"><table class="audit-table md-table"><thead><tr>${hs.map(h=>`<th>${renderInlineMd(h)}</th>`).join('')}</tr></thead><tbody>${rs.map(r=>`<tr>${r.map(c=>`<td>${renderInlineMd(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`); continue;
+        }
+        if (l.startsWith('### ')) { out.push(`<h4 class="md-h3">${renderInlineMd(l.slice(4))}</h4>`); i++; continue; }
+        if (l.startsWith('## ')) { out.push(`<h3 class="md-h2">${renderInlineMd(l.slice(3))}</h3>`); i++; continue; }
+        if (l.startsWith('# ')) { out.push(`<h2 class="md-h1">${renderInlineMd(l.slice(2))}</h2>`); i++; continue; }
+        if (l.startsWith('> ')) { out.push(`<blockquote class="md-quote">${renderInlineMd(l.slice(2))}</blockquote>`); i++; continue; }
+        if (l.startsWith('- ') || l.startsWith('* ')) {
+          const items = []; while (i < lines.length && (lines[i].trim().startsWith('- ') || lines[i].trim().startsWith('* '))) { items.push(lines[i].trim().slice(2)); i++; }
+          out.push(`<ul class="md-list">${items.map(it=>`<li>${renderInlineMd(it)}</li>`).join('')}</ul>`); continue;
+        }
+        out.push(`<p class="md-p">${renderInlineMd(l)}</p>`); i++;
+      }
+      return `<div class="md-body">${out.join('')}</div>`;
+    }
+    function sawSvg(flip) {
+      let d = flip ? 'M0,0 ' : 'M0,12 ';
+      for (let x = 0; x <= 400; x += 16) d += flip ? `L${x+8},12 L${x+16},0 ` : `L${x+8},0 L${x+16},12 `;
+      return `<svg class="saw-edge" viewBox="0 0 400 12" preserveAspectRatio="none"><path d="${d}${flip?'L400,0 Z':'L400,12 Z'}" fill="#FFFEFA"/></svg>`;
+    }
+    function barcodeSvg(seed) {
+      const ws = [2,1,3,1,2,2,1,4,1,2,1,1,3,2,1,2,3,1,1,2,4,1,2,1,3,1,2,2,1,3,1,2]; let x = 4, bars = '';
+      for (let i = 0; i < ws.length; i++) { const bw = Math.max(1, ws[i] + (i % 3 === 0 ? seed.charCodeAt(i % seed.length) % 2 : 0)); if (i % 2 === 0) bars += `<rect x="${x}" y="0" width="${bw*2.1}" height="40" fill="#1B1816"/>`; x += bw * 2.3 + 2.1; if (x > 250) break; }
+      return `<svg class="receipt-barcode" viewBox="0 0 256 42">${bars}</svg>`;
+    }
+
+    function lookTile(o) {
+      const saved = isOutfitSaved(o.slug);
+      return `<article class="look-tile">
+        <div class="tile-media" onclick="nav('/look/${esc(o.slug)}')">
+          <img src="${esc(o.model_image_url)}" alt="${esc(o.style_name)}" loading="lazy" />
+          <button class="tile-heart ${saved?'saved':''}" aria-label="Save look" onclick="toggleSaveOutfit(event,'${esc(o.slug)}')">${saved?'♥':'♡'}</button>
+          <span class="tile-badge">${inr(o.total_inr)} • ${o.piece_count} Pieces</span>
+        </div>
+        <div class="tile-body" onclick="nav('/look/${esc(o.slug)}')">
+          <div class="tile-occ">${esc(o.occasion_label)} · ${esc(o.budget_tier)}</div>
+          <div class="tile-title">${esc(o.style_name)}</div>
+          <div class="tile-meta">${o.platforms.join(' · ')}</div>
+        </div>
+      </article>`;
+    }
+
+    function itemTile(it) {
+      return `<a class="item-tile" href="${esc(it.exact_product_url)}" target="_blank" rel="noopener noreferrer">
+        <div class="item-tile-img">
+          <span class="item-plat-pill">${esc(it.platform)}</span>
+          <img src="${esc(it.public_image_url)}" alt="${esc(it.display_name)}" loading="lazy" />
+        </div>
+        <div class="item-tile-name">${esc(it.display_name)}</div>
+        <div class="item-tile-var">${esc(it.selected_variant||'Standard')}</div>
+        <div class="item-tile-row"><span class="item-tile-price">${inr(it.exact_live_price)}</span><span class="item-tile-cta">Shop Direct →</span></div>
+      </a>`;
+    }
+
+    function budgetChipsHtml() {
+      const opts = [['all','All Under ₹3,000'],['under-1000','Under ₹1,000'],['under-1500','Under ₹1,500'],['1500-2500','₹1,500–₹2,500'],['2500-3000','₹2,500–₹3,000']];
+      return `<div class="filter-bar">${opts.map(([id,lbl])=>`<button class="filter-pill ${BUDGET===id?'active':''}" onclick="BUDGET='${id}';render()">${lbl}</button>`).join('')}</div>`;
+    }
+
+    function filterOutfits(list) {
+      return list.filter(o => {
+        if (PERSONA !== 'all' && !(o.style_personas||[]).includes(PERSONA)) return false;
+        if (BUDGET === 'under-1000' && o.total_inr >= 1000) return false;
+        if (BUDGET === 'under-1500' && o.total_inr >= 1500) return false;
+        if (BUDGET === '1500-2500' && (o.total_inr < 1500 || o.total_inr >= 2500)) return false;
+        if (BUDGET === '2500-3000' && (o.total_inr < 2500 || o.total_inr > 3000)) return false;
+        if (PIECES === '2' && o.piece_count !== 2) return false;
+        if (PIECES === '3' && o.piece_count !== 3) return false;
+        if (PIECES === '4+' && o.piece_count < 4) return false;
+        if (PLATFORM !== 'all' && !(o.platforms||[]).map(normPlat).includes(normPlat(PLATFORM))) return false;
+        if (COVERAGE !== 'all' && !(o.coverage_tags||[]).includes(COVERAGE)) return false;
+        if (SEARCH.trim()) {
+          const q = SEARCH.toLowerCase();
+          const hay = [o.style_name, o.occasion_label, o.trend_capsule, o.color_story, o.fabric_cue, ...o.items.map(i=>i.display_name+' '+i.platform)].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderHome() {
+      const outfits = DATA.catalog.outfits || [], cov = DATA.coverage_summary, sh = DATA.standalone_shelves || {};
+      const explore = filterOutfits(outfits);
+      const hs = DATA.platform_registry.health_summary || {};
+      return `
+        <section class="hero-banner">
+          <div class="hero-kicker">5 CATEGORY HUBS · 12 OCCASIONS · 50 INDIAN BRANDS (+ SAVANA) · CAP ≤ ₹3,000</div>
+          <h1>Curated looks &amp; standalone steals under ₹3,000.</h1>
+          <p class="hero-copy">Shop directly from real Indian stores — zero commenting or DM gating. All <strong>${hs.total_probed||51}</strong> sites audited politely (<strong>${hs.by_status?.LIVE||0} Live</strong>, <strong>${hs.by_status?.LIVE_HEADLESS||0} Headless</strong>, <strong>${hs.by_status?.NEEDS_MANUAL_CHECK||0} Manual Check</strong>).</p>
+          <div class="hero-stats">
+            <span class="stat-chip"><b>${cov.live_verified_count}</b> / ${cov.target_outfits} Outfits Live</span>
+            <span class="stat-chip"><b>${cov.total_verified_catalog_items}</b> Verified Live Items</span>
+            <span class="stat-chip"><b>${DATA.catalog.distinct_platforms.length}</b> Active Live Stores</span>
+            <span class="stat-chip"><b>≤ ₹3,000</b> Hard Cap</span>
+          </div>
+        </section>
+
+        <section class="shelf">
+          <div class="shelf-head"><h2>Shop by Category Hub</h2><span class="shelf-sub">5 curated hubs spanning all 50 platforms (+ Savana)</span></div>
+          <div class="hub-grid">
+            ${DATA.category_hubs.map(h => `
+              <button class="hub-card" onclick="nav('/hub/${esc(h.id)}')">
+                <span class="hub-emoji">${h.emoji}</span>
+                <div class="hub-title">${esc(h.short_label)}</div>
+                <div class="hub-desc">${esc(h.description)}</div>
+                <div class="hub-foot"><span>${h.platform_count} brands</span><span>${h.verified_item_count} live →</span></div>
+              </button>`).join('')}
+          </div>
+        </section>
+
+        <section class="shelf">
+          <div class="shelf-head"><h2>Shop by Occasion</h2><span class="shelf-sub">12 dedicated sections · 10 outfits planned each</span></div>
+          <div class="occasion-grid">
+            ${DATA.occasion_sections.map(s => `
+              <button class="occ-card" onclick="nav('/section/${esc(s.id)}')">
+                <div class="occ-thumb">${s.preview_image ? `<img src="${esc(s.preview_image)}" alt="${esc(s.short_label)}" loading="lazy" />` : `<span class="occ-emoji">${s.emoji}</span>`}<span class="occ-live-badge ${s.live_verified?'':'empty'}">${s.live_verified}/${s.total_target} LIVE</span></div>
+                <div class="occ-body"><div class="occ-title">${esc(s.short_label)}</div><div class="occ-count">${s.live_verified?'Browse live looks →':'Batch queued'}</div></div>
+              </button>`).join('')}
+          </div>
+        </section>
+
+        <section class="shelf">
+          <div class="shelf-head"><h2>Filter by Budget Tier</h2><span class="shelf-sub">4 quality-first tiers under ₹3,000</span></div>
+          ${budgetChipsHtml()}
+        </section>
+
+        <section class="shelf">
+          <div class="shelf-head"><h2>Jewellery &amp; Anti-Tarnish Picks</h2><span class="shelf-sub">Standalone spotlights — zero forced pairing</span></div>
+          <div class="store-shelf-grid">${(sh.jewellery||[]).slice(0,4).map(itemTile).join('')}</div>
+        </section>
+
+        <section class="shelf">
+          <div class="shelf-head"><h2>Handbags &amp; Everyday Essentials</h2><span class="shelf-sub">Chumbak, NewMe, Savana &amp; more</span></div>
+          <div class="store-shelf-grid">${(sh.handbags||[]).slice(0,4).map(itemTile).join('')}</div>
+        </section>
+
+        <section class="shelf">
+          <div class="shelf-head"><h2>Footwear &amp; Active / Lounge Edit</h2><span class="shelf-sub">Modest thermal/active layers (Blissclub, Enamor) + footwear</span></div>
+          <div class="store-shelf-grid">${(sh.footwear_active_lounge||[]).slice(0,4).map(itemTile).join('')}</div>
+        </section>
+
+        <section class="shelf">
+          <div class="shelf-head"><h2>Explore All Styled Looks (${explore.length})</h2><span class="shelf-sub">Filtered by active budget tier</span></div>
+          ${explore.length ? `<div class="explore-grid">${explore.slice(0,LIMIT).map(lookTile).join('')}</div>` : `<div class="empty-state-box"><h3>No styled looks in this tier yet</h3><p>Try "All Under ₹3,000" or check our ₹2,500–₹3,000 standalone D2C finds in the 50 Brands Directory.</p></div>`}
+        </section>`;
+    }
+
+    function renderHub(hubId) {
+      const hub = DATA.category_hubs.find(h => h.id === hubId);
+      if (!hub) return `<div class="empty-state-box"><h3>Hub not found</h3><button class="btn-load-more" onclick="nav('/')">← Home</button></div>`;
+      const allP = [...DATA.platform_registry.platforms, ...(DATA.platform_registry.bonus_sister_brands||[])];
+      const hubPlats = allP.filter(p => p.primary_hub === hubId || (p.secondary_hubs||[]).includes(hubId));
+      const hubNorms = new Set(hubPlats.map(p => normPlat(p.name)));
+      const liveItems = (DATA.catalog.all_audit_items||[]).filter(it => it.verification_status === 'VERIFIED_OK' && it.public_image_url && (it.hub === hubId || hubNorms.has(normPlat(it.platform)))).filter(it => {
+        const pr = Number(it.exact_live_price||0);
+        if (BUDGET === 'under-1000' && pr >= 1000) return false;
+        if (BUDGET === 'under-1500' && pr >= 1500) return false;
+        if (BUDGET === '1500-2500' && (pr < 1500 || pr >= 2500)) return false;
+        if (BUDGET === '2500-3000' && (pr < 2500 || pr > 3000)) return false;
+        return true;
+      });
+      return `
+        <section class="section-head">
+          <button class="back-link" onclick="nav('/')">← All 5 Category Hubs</button>
+          <div class="hero-kicker">${hub.emoji} CATEGORY HUB · ${hubPlats.length} BRANDS · ${liveItems.length} LIVE ITEMS</div>
+          <h1>${esc(hub.label)}</h1>
+          <p class="hero-copy">${esc(hub.description)}</p>
+          <div style="margin-top:12px">${budgetChipsHtml()}</div>
+        </section>
+        <section class="shelf">
+          <div class="shelf-head"><h2>Brands in This Hub (${hubPlats.length})</h2><span class="shelf-sub">Click any brand to filter the Lookbook</span></div>
+          <div class="brand-dir-grid">${hubPlats.map(p => `
+            <button class="brand-dir-card" onclick="STORE_FILTER='${esc(p.name)}';nav('/stores')">
+              <div class="brand-dir-top"><span class="brand-dir-name">${esc(p.name)}</span><span class="badge ${p.verified_item_count?'badge-done':'badge-soon'}">${p.verified_item_count?p.verified_item_count+' Live':'Soon'}</span></div>
+              <div class="muted-sm">${esc(p.budget_strategy)}</div>
+            </button>`).join('')}</div>
+        </section>
+        <section class="shelf">
+          <div class="shelf-head"><h2>Live Verified Items (${liveItems.length})</h2></div>
+          ${liveItems.length ? `<div class="store-shelf-grid">${liveItems.map(itemTile).join('')}</div>` : `<div class="empty-state-box"><h3>No items match this budget tier</h3><p>Switch to "All Under ₹3,000" above.</p></div>`}
+        </section>`;
+    }
+
+    function renderStores() {
+      const allP = [...DATA.platform_registry.platforms, ...(DATA.platform_registry.bonus_sister_brands||[])];
+      const liveItems = (DATA.catalog.all_audit_items||[]).filter(it => it.verification_status === 'VERIFIED_OK' && it.public_image_url);
+      const filteredItems = STORE_FILTER ? liveItems.filter(it => normPlat(it.platform) === normPlat(STORE_FILTER)) : [];
+      return `
+        <section class="section-head">
+          <button class="back-link" onclick="nav('/')">← Home Storefront</button>
+          <div class="hero-kicker">50 INDIAN FASHION &amp; ACCESSORY PLATFORMS (+ SAVANA)</div>
+          <h1>Brand &amp; Store Directory</h1>
+          <p class="hero-copy">Grouped across our 5 Category Hubs. Click any store card to see live verified items sourced from that platform.</p>
+          ${STORE_FILTER ? `<div style="margin-top:10px;display:flex;gap:10px;align-items:center"><span class="stat-chip">Showing: <b>${esc(STORE_FILTER)}</b> (${filteredItems.length})</span><button class="btn-outline" style="padding:5px 12px" onclick="STORE_FILTER='';render()">Clear Store Filter</button></div>` : ''}
+        </section>
+        ${STORE_FILTER ? `<section class="shelf"><div class="shelf-head"><h2>Live Finds from ${esc(STORE_FILTER)}</h2></div>${filteredItems.length ? `<div class="store-shelf-grid">${filteredItems.map(itemTile).join('')}</div>` : `<div class="empty-state-box"><h3>Coming Soon</h3><p>This store is registered and queued in Scout's Rotating Site Queue.</p></div>`}</section>` : ''}
+        ${DATA.category_hubs.map(h => {
+          const list = allP.filter(p => p.primary_hub === h.id);
+          return `<section class="shelf"><div class="shelf-head"><h2>${h.emoji} ${esc(h.label)} (${list.length})</h2></div>
+            <div class="brand-dir-grid">${list.map(p => `
+              <button class="brand-dir-card" onclick="STORE_FILTER='${esc(p.name)}';window.scrollTo({top:0});render()">
+                <div class="brand-dir-top"><span class="brand-dir-name">${esc(p.name)}${p.sister_of?' <span class="muted-sm">(sister)</span>':''}</span><span class="badge ${p.verified_item_count?'badge-done':'badge-soon'}">${p.verified_item_count?'Verified Live ('+p.verified_item_count+')':'Coming Soon'}</span></div>
+                <div class="muted-sm">${esc(p.budget_strategy)}</div>
+              </button>`).join('')}</div></section>`;
+        }).join('')}`;
+    }
+
+    function renderSection(occId) {
+      const sec = DATA.occasion_sections.find(s => s.id === occId);
+      if (!sec) return `<div class="empty-state-box"><h3>Section not found</h3><button class="btn-load-more" onclick="nav('/')">← Home</button></div>`;
+      const secOutfits = (DATA.catalog.outfits || []).filter(o => o.occasion_section === occId || (o.secondary_occasions||[]).includes(occId));
+      const filtered = filterOutfits(secOutfits);
+      return `
+        <section class="section-head">
+          <button class="back-link" onclick="nav('/')">← All 12 Occasions</button>
+          <div class="hero-kicker">${sec.emoji} OCCASION SECTION · ${sec.live_verified} / ${sec.total_target} LIVE</div>
+          <h1>${esc(sec.label)}</h1>
+          <p class="hero-copy">${esc(sec.mood)}</p>
+        </section>
+        <div class="subfilter-panel">
+          <input placeholder="Search outfits, colors, trends, stores…" value="${esc(SEARCH)}" oninput="SEARCH=this.value;render()" />
+          <select onchange="PERSONA=this.value;render()"><option value="all">All Style Vibes</option>${DATA.customer_personas.map(p=>`<option value="${p.id}" ${PERSONA===p.id?'selected':''}>${p.label}</option>`).join('')}</select>
+          <select onchange="BUDGET=this.value;render()"><option value="all">All Under ₹3,000</option><option value="under-1000" ${BUDGET==='under-1000'?'selected':''}>Under ₹1,000</option><option value="under-1500" ${BUDGET==='under-1500'?'selected':''}>Under ₹1,500</option><option value="1500-2500" ${BUDGET==='1500-2500'?'selected':''}>₹1,500–₹2,500</option><option value="2500-3000" ${BUDGET==='2500-3000'?'selected':''}>₹2,500–₹3,000</option></select>
+          <select onchange="PIECES=this.value;render()"><option value="all">Any Piece Count</option><option value="2" ${PIECES==='2'?'selected':''}>2-Piece Minimal</option><option value="3" ${PIECES==='3'?'selected':''}>3-Piece Core</option><option value="4+" ${PIECES==='4+'?'selected':''}>4–5 Piece Elevated</option></select>
+          <select onchange="PLATFORM=this.value;render()"><option value="all">All Stores</option>${DATA.catalog.distinct_platforms.map(p=>`<option value="${esc(p)}" ${PLATFORM===p?'selected':''}>${esc(p)}</option>`).join('')}</select>
+        </div>
+        ${filtered.length ? `<div class="explore-grid">${filtered.map(lookTile).join('')}</div>` : `<div class="empty-state-box"><h3>${secOutfits.length?'No looks match active filters':'Fresh Batch Queued'}</h3><p>${secOutfits.length?'Try clearing a filter above.':'Planned in our 120-outfit blueprint and queued for the next batch.'}</p></div>`}`;
+    }
+
+    function updateDetailTip(slug) {
+      const o = DATA.catalog.outfits.find(x => x.slug === slug), pin = HOVER_PIN[slug];
+      document.querySelectorAll('.rc-row').forEach(el => el.classList.toggle('active', el.dataset.pin === pin));
+      document.querySelectorAll('.hotspot-pin').forEach(el => el.classList.toggle('active', el.dataset.pin === pin));
+      const host = document.getElementById('detailTip'); if (!host) return;
+      const it = o && pin ? o.items.find(i => i.pin_number === pin) : null;
+      if (!it) { host.innerHTML = ''; return; }
+      const vDay = (it.price_verified_at||'').slice(0,10) || DATA.verified_date;
+      host.innerHTML = `<div class="vto-hover-tooltip"><img class="glass-thumb" src="${esc(it.public_image_url)}" alt="${esc(it.display_name)}"/><div style="flex:1;min-width:0"><div class="glass-meta">PIN ${esc(it.pin_number)} · <b>${esc(it.platform)}</b> · ${esc(it.selected_variant)}</div><div class="glass-title">${esc(it.display_name)}</div><div class="glass-price">${inr(it.exact_live_price)}<span class="glass-verified"> · Verified ${esc(vDay)}</span></div></div></div>`;
+    }
+
+    function renderDetail(slug) {
+      const o = (DATA.catalog.outfits || []).find(x => x.slug === slug);
+      if (!o) return `<div class="empty-state-box"><h3>Look not found</h3><button class="btn-load-more" onclick="nav('/')">← Home</button></div>`;
+      const showReal = !!REAL_VIEW[slug], rcOpen = RECEIPT_OPEN[slug] !== false, saved = isOutfitSaved(slug);
+      const sku = `JP-${o.verified_date.replaceAll('-','')}-${o.blueprint_id}`;
+      const moreInOcc = DATA.catalog.outfits.filter(x => x.slug !== slug && (x.occasion_section === o.occasion_section || (x.secondary_occasions||[]).includes(o.occasion_section))).slice(0, 4);
+      const stageHtml = (!showReal && o.model_image_url) ? `
+        <div class="vto-stage-frame" onmouseleave="HOVER_PIN['${esc(slug)}']=null;updateDetailTip('${esc(slug)}')">
+          <img src="${esc(o.model_image_url)}" alt="${esc(o.style_name)}" class="vto-model-img" />
+          ${o.items.map(it => { const hs = it.hotspot; if (!hs) return ''; return `<a class="hotspot-zone" href="${esc(it.exact_product_url)}" target="_blank" rel="noopener noreferrer" style="left:${hs.zone.x}%;top:${hs.zone.y}%;width:${hs.zone.width}%;height:${hs.zone.height}%;z-index:${hs.z||2}" onmouseenter="HOVER_PIN['${esc(slug)}']='${esc(it.pin_number)}';updateDetailTip('${esc(slug)}')"></a><a class="hotspot-pin" data-pin="${esc(it.pin_number)}" href="${esc(it.exact_product_url)}" target="_blank" rel="noopener noreferrer" style="left:${hs.pin.x}%;top:${hs.pin.y}%;z-index:10" onmouseenter="HOVER_PIN['${esc(slug)}']='${esc(it.pin_number)}';updateDetailTip('${esc(slug)}')">${esc(it.pin_number)}<span class="pin-pulse"></span></a>`; }).join('')}
+          <div id="detailTip"></div>
+        </div>` : `<div class="real-photo-grid">${o.items.map(it=>`<a class="rpg-card" href="${esc(it.exact_product_url)}" target="_blank" rel="noopener noreferrer"><div class="rpg-img-wrap"><span class="rpg-pin">${esc(it.pin_number)}</span><img src="${esc(it.public_image_url)}" alt="${esc(it.display_name)}"/></div><div class="rpg-name">${esc(it.display_name)}</div><div class="rpg-var">${esc(it.selected_variant)}</div><div class="rpg-sub"><span>${esc(it.platform)}</span><b>${inr(it.exact_live_price)}</b></div></a>`).join('')}</div>`;
+      return `
+        <section style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <button class="back-link" style="margin:0" onclick="nav('/section/${esc(o.occasion_section)}')">← Back to ${esc(o.occasion_label)}</button>
+          <button class="closet-pill ${saved?'active':''}" onclick="toggleSaveOutfit(event,'${esc(slug)}')">${saved?'♥ Saved in Closet':'♡ Save Outfit'}</button>
+        </section>
+        <div class="detail-grid">
+          <div><div class="stage-toggle-row"><span class="stage-hint">${showReal?'Unstyled real listing photos':'Tap directly on any garment to open store'}</span><button class="view-toggle-btn ${showReal?'active':''}" onclick="REAL_VIEW['${esc(slug)}']=!REAL_VIEW['${esc(slug)}'];render()">${showReal?'← Model Look':'Real Photos'}</button></div>${stageHtml}<p class="look-footnote">Model image is a styled preview of the exact linked pieces. Live prices verified ${esc(o.verified_date)}; may vary by size/sale.</p></div>
+          <div class="detail-side">
+            <div class="section-head" style="margin:0"><div class="hero-kicker">${esc(o.occasion_label)} · ${esc(o.trend_capsule)} · ${o.piece_count} PIECES</div><h1 style="font-size:32px">${esc(o.style_name)}</h1><div class="hero-stats"><span class="stat-chip"><b>${inr(o.total_inr)}</b> Total Look</span><span class="stat-chip">${esc(o.budget_tier)}</span><span class="stat-chip">${esc(o.color_story)}</span></div></div>
+            <div class="receipt-wrap-card"><button class="receipt-toggle-btn" onclick="RECEIPT_OPEN['${esc(slug)}']=!(RECEIPT_OPEN['${esc(slug)}']!==false);render()"><span>Luxury Boutique Receipt (${o.piece_count} Pieces · ${inr(o.total_inr)})</span><span>${rcOpen?'−':'+'}</span></button>
+              ${rcOpen?`<div class="receipt-shell">${sawSvg(false)}<div class="receipt-paper"><div class="rc-brand">@JUSTANOTHER_POTATO</div><div class="rc-sub">LIVE ARCHIVE RECEIPT · #AFFILIATE</div><div class="rc-meta"><span>VERIFIED: ${esc(o.verified_date)}</span><span>${esc(o.blueprint_id)}</span></div>
+              ${o.items.map(it=>`<div class="rc-row" data-pin="${esc(it.pin_number)}" onmouseenter="HOVER_PIN['${esc(slug)}']='${esc(it.pin_number)}';updateDetailTip('${esc(slug)}')"><a class="rc-item-link" href="${esc(it.exact_product_url)}" target="_blank" rel="noopener noreferrer"><div class="rc-title">${esc(it.pin_number)}. ${esc(it.display_name)}</div><div class="rc-plat">[${esc(it.platform)}] · ${esc(it.selected_variant)}</div></a><div class="rc-price">${inr(it.exact_live_price)}</div><button class="rc-heart ${isItemSaved(it.item_id)?'saved':''}" onclick="toggleSaveItem(event,'${esc(it.item_id)}')">${isItemSaved(it.item_id)?'♥':'♡'}</button></div>`).join('')}
+              <div class="rc-dots"></div><div class="rc-total"><span>TOTAL LOOK:</span><strong>${inr(o.total_inr)}</strong></div><div class="rc-vibe"><span>EST. DESIGNER VIBE</span><b>${esc(o.est_designer_vibe)}</b></div>${barcodeSvg(sku)}<div class="rc-sku">${sku}</div><div class="rc-footer">TAP ANY PIECE OR ROW TO SHOP DIRECT<br/>Hard cap ≤ ₹3,000 · verified ${esc(o.verified_date)}</div></div>${sawSvg(true)}</div>`:''}
+            </div>
+            <div class="why-card"><h3>Why This Outfit Works</h3><div class="why-grid"><div class="why-box"><span>Occasion Fit</span>${esc(o.occasion_label)}</div><div class="why-box"><span>Trend</span>${esc(o.trend_capsule)} · ${esc(o.color_story)}</div><div class="why-box"><span>Persona</span>${esc((o.style_personas||[]).join(', '))}</div><div class="why-box"><span>Coverage</span>${esc((o.coverage_tags||[]).join(' · '))}</div><div class="why-box"><span>Fabric Cue</span>${esc(o.fabric_cue)}</div><div class="why-box"><span>Season</span>${esc((o.season_tags||[]).join(' · '))}</div></div><div class="swap-line"><strong>Swap Idea:</strong> ${esc(o.swap_idea)}</div></div>
+          </div>
+        </div>
+        ${o.also_styled_in_looks?.length?`<section class="shelf" style="margin-top:28px"><div class="shelf-head"><h2>Also Styled In</h2></div><div class="explore-grid">${o.also_styled_in_looks.map(lk=>{const f=DATA.catalog.outfits.find(x=>x.slug===lk.slug);return f?lookTile(f):'';}).join('')}</div></section>`:''}
+        ${moreInOcc.length?`<section class="shelf" style="margin-top:28px"><div class="shelf-head"><h2>More in ${esc(o.occasion_label)}</h2></div><div class="explore-grid">${moreInOcc.map(lookTile).join('')}</div></section>`:''}`;
+    }
+
+    function renderCloset() {
+      const savedOutfits = (DATA.catalog.outfits||[]).filter(o => WISHLIST.outfits.includes(o.slug));
+      const itemMap = {}; (DATA.catalog.all_audit_items||[]).forEach(i => itemMap[i.item_id] = i);
+      const savedItems = WISHLIST.items.map(id => itemMap[id]).filter(Boolean);
+      const total = savedOutfits.reduce((a,o)=>a+o.total_inr,0) + savedItems.reduce((a,i)=>a+Number(i.exact_live_price||0),0);
+      return `<section class="section-head"><div class="hero-kicker">MY SAVED CLOSET · LOCAL WISHLIST</div><h1>Saved Outfits &amp; Pieces</h1><p class="hero-copy">Estimated combined total: <strong>${inr(total)}</strong></p><div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button id="copyClosetBtn" class="btn-copy-all" onclick="copyClosetLinks()">Copy Saved Links</button><button class="btn-outline" onclick="WISHLIST={outfits:[],items:[]};saveWish();render()">Clear Closet</button></div></section>
+        ${savedOutfits.length?`<section class="shelf"><div class="shelf-head"><h2>Saved Outfits (${savedOutfits.length})</h2></div><div class="explore-grid">${savedOutfits.map(lookTile).join('')}</div></section>`:''}
+        ${savedItems.length?`<section class="shelf"><div class="shelf-head"><h2>Saved Pieces (${savedItems.length})</h2></div><div class="store-shelf-grid">${savedItems.map(itemTile).join('')}</div></section>`:''}
+        ${!savedOutfits.length&&!savedItems.length?`<div class="empty-state-box"><h3>Your Closet is empty</h3><p>Tap ♡ on any look or piece while browsing.</p></div>`:''}`;
+    }
+    async function copyClosetLinks() {
+      const savedOutfits = (DATA.catalog.outfits||[]).filter(o => WISHLIST.outfits.includes(o.slug));
+      try { await navigator.clipboard.writeText(savedOutfits.map(o=>`${o.style_name} (${inr(o.total_inr)}): ` + o.items.map(i=>i.exact_product_url).join(', ')).join('\n')); document.getElementById('copyClosetBtn').textContent='✓ Copied!'; } catch {}
+    }
+
+    function renderStudio() {
+      const cov = DATA.coverage_summary, hs = DATA.platform_registry.health_summary || {}, allP = [...DATA.platform_registry.platforms, ...(DATA.platform_registry.bonus_sister_brands||[])];
+      const run = DATA.runs[RUN_DATE], tabs = ['Platforms','Coverage','Research','Checker'];
+      let body = '';
+      if (TAB === 'Platforms') {
+        body = `<div class="maker-wrap">
+          <div class="kpi-grid">
+            <div class="kpi-card"><span>Total Audited</span><strong>${hs.total_probed||51}</strong></div>
+            <div class="kpi-card"><span>LIVE</span><strong>${hs.by_status?.LIVE||0}</strong></div>
+            <div class="kpi-card"><span>SHOPIFY_JSON</span><strong>${hs.by_access_method?.SHOPIFY_JSON||0}</strong></div>
+            <div class="kpi-card"><span>LIVE_HEADLESS</span><strong>${hs.by_status?.LIVE_HEADLESS||0}</strong></div>
+            <div class="kpi-card"><span>Manual Check</span><strong>${hs.by_status?.NEEDS_MANUAL_CHECK||0}</strong></div>
+          </div>
+          <div class="info-card"><h3>50-Site Health &amp; Coverage Matrix (+ Bonus Sister Brand Savana)</h3>
+            <div class="audit-table-wrap"><table class="audit-table matrix-table"><thead><tr><th>#</th><th>Brand &amp; URL</th><th>Hub</th><th>Access</th><th>Status</th><th>Verified</th><th>Monetization</th><th>Budget Strategy / Note</th></tr></thead><tbody>
+              ${allP.map(p=>`<tr><td>${p.id}</td><td><strong>${esc(p.name)}</strong><a class="matrix-url" href="${esc(p.url)}" target="_blank">${esc(p.url)}</a></td><td class="mono-sm">${esc(p.primary_hub)}</td><td><span class="badge ${p.access_method==='SHOPIFY_JSON'?'badge-shopify':p.access_method==='HEADLESS_EDGE'?'badge-headless':p.access_method==='BLOCKED_OR_CAPTCHA'?'badge-blocked':'badge-soon'}">${esc(p.access_method)}</span></td><td><span class="badge ${p.status==='LIVE'?'badge-done':p.status==='LIVE_HEADLESS'?'badge-headless':'badge-blocked'}">${esc(p.status)}</span></td><td><strong>${p.verified_item_count||0}</strong></td><td class="mono-sm">${esc(p.monetization_status)}</td><td class="muted-sm">${esc(p.budget_strategy)}${p.domain_note?`<br/><em>${esc(p.domain_note)}</em>`:''}</td></tr>`).join('')}
+            </tbody></table></div>
+          </div>
+        </div>`;
+      } else if (TAB === 'Coverage') {
+        body = `<div class="maker-wrap"><div class="kpi-grid"><div class="kpi-card"><span>Live Outfits</span><strong>${cov.live_verified_count} / 120</strong></div><div class="kpi-card"><span>Verified Items</span><strong>${cov.total_verified_catalog_items}</strong></div><div class="kpi-card"><span>Pending Model</span><strong>${cov.pending_model_count}</strong></div><div class="kpi-card"><span>Active Stores</span><strong>${DATA.catalog.distinct_platforms.length}</strong></div><div class="kpi-card"><span>Hard Cap</span><strong>≤ ₹3,000</strong></div></div>
+          <div class="panel-grid"><div class="info-card"><h3>Blueprint Budget Tiers (≤ ₹3,000)</h3>${Object.entries(cov.blueprint_tier_dist||{}).map(([k,v])=>`<div class="kv-row"><span>${esc(k)}</span><b>${v} outfits planned</b></div>`).join('')}</div><div class="info-card"><h3>Verified Items by Store</h3>${Object.entries(allP.filter(p=>p.verified_item_count>0).reduce((a,p)=>{a[p.name]=p.verified_item_count;return a},{})).map(([k,v])=>`<div class="kv-row"><span>${esc(k)}</span><b>${v} items</b></div>`).join('')}</div></div>
+          <div class="info-card"><h3>12 Occasion Sections Progress</h3><div class="cov-bar-grid">${DATA.occasion_sections.map(s=>`<div class="cov-row"><div class="cov-row-top"><span>${s.emoji} ${esc(s.short_label)}</span><span>${s.live_verified}/10</span></div><div class="cov-track"><div class="cov-fill" style="width:${(s.live_verified/10)*100}%"></div></div></div>`).join('')}</div></div></div>`;
+      } else if (TAB === 'Research') {
+        body = `<div class="info-card"><h3>Scout Deep Research</h3>${renderMd(DATA.deep_research_md)}</div>`;
+      } else {
+        body = `<div class="info-card"><h3>Full Mismatch Report (mismatch_report.md)</h3>${renderMd(run.docs.mismatch_report)}</div>`;
+      }
+      return `<section class="studio-header"><div><div class="hero-kicker">PRIVATE MANAGER STUDIO</div><h1>50-Platform &amp; 120-Outfit Control Center</h1></div></section>
+        <div class="studio-tabs">${tabs.map(t=>`<button class="studio-tab ${TAB===t?'active':''}" onclick="TAB='${t}';render()">${t}</button>`).join('')}</div>
+        <section>${body}</section>`;
+    }
+
+    function render() {
+      if (!DATA) return;
+      updateClosetBadge();
+      document.getElementById('btnStudio').style.display = STUDIO_ALLOWED ? 'inline-block' : 'none';
+      const inStudio = STUDIO_ALLOWED && PATH.startsWith('/studio'), inCloset = PATH.startsWith('/closet'), inStores = PATH.startsWith('/stores');
+      document.getElementById('btnShop').classList.toggle('active', !inStudio && !inCloset && !inStores);
+      document.getElementById('btnStores').classList.toggle('active', inStores);
+      document.getElementById('btnStudio').classList.toggle('active', inStudio);
+      document.getElementById('btnCloset').classList.toggle('active', inCloset);
+      let html = '';
+      if (inStudio) html = renderStudio();
+      else if (inCloset) html = renderCloset();
+      else if (inStores) html = renderStores();
+      else if (PATH.startsWith('/hub/')) html = renderHub(PATH.replace('/hub/','').split('/')[0]);
+      else if (PATH.startsWith('/section/')) html = renderSection(PATH.replace('/section/','').split('/')[0]);
+      else if (PATH.startsWith('/look/')) html = renderDetail(PATH.replace('/look/','').split('/')[0]);
+      else html = renderHome();
+      document.getElementById('root').innerHTML = html;
+      document.getElementById('footer').innerHTML = `<div>Model images are styled previews of the exact linked pieces. Live prices verified ${esc(DATA.verified_date)}; may vary by size/sale.</div><div class="footer-muted">@justanother_potato · 5 Hubs · 12 Occasions · 50 Brands (+ Savana) · Hard Cap ≤ ₹3,000</div>`;
+    }
+    fetch('/data/studio_data.json').then(r=>r.json()).then(d=>{DATA=d;RUN_DATE=d.run_dates[0];render();});
+  </script>
+</body>
+</html>

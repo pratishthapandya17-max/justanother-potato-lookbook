@@ -1,238 +1,241 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { assetUrl } from '../utils/assetUrl.js';
-import { ItemTile } from './HubPage.jsx';
+import LookCard from './LookCard.jsx';
 
-const BUDGET_CHIPS = [
-  ['all', 'All Under ₹3,000'],
-  ['under-1000', 'Under ₹1,000'],
-  ['under-1500', 'Under ₹1,500'],
-  ['1500-2500', '₹1,500–₹2,500'],
-  ['2500-3000', '₹2,500–₹3,000'],
-];
+const HUB_COVERS = {
+  'trendy-genz': '/models/college-campus-02.jpg',
+  'affordable-everyday-western': '/models/workwear-office-01.jpg',
+  'ethnic-indo-western': '/models/festive-and-ethnic-02.jpg',
+  'accessories-jewellery-handbags': '/models/brunch-and-cafe-02.jpg',
+  'lingerie-athleisure-footwear': '/models/athleisure-and-lounge-02.jpg',
+};
 
-export function LookTile({ outfit, saved, onToggleSave, onNav }) {
+function ShelfRow({ title, subtitle, items }) {
+  if (!items || items.length === 0) return null;
   return (
-    <article className="look-tile">
-      <div className="tile-media" onClick={() => onNav(`/look/${outfit.slug}`)}>
-        <img src={assetUrl(outfit.model_image_url)} alt={outfit.style_name} loading="lazy" />
-        <button
-          className={`tile-heart ${saved ? 'saved' : ''}`}
-          aria-label="Save outfit"
-          onClick={(e) => {
-            e.stopPropagation();
-            onToggleSave(outfit.slug);
-          }}
-        >
-          {saved ? '♥' : '♡'}
-        </button>
-        <span className="tile-badge">
-          ₹{Number(outfit.total_inr).toLocaleString('en-IN')} • {outfit.piece_count} Pieces
-        </span>
+    <section className="store-section">
+      <div className="section-head">
+        <div>
+          <h2 className="section-title">{title}</h2>
+          {subtitle ? <p className="section-sub">{subtitle}</p> : null}
+        </div>
       </div>
-      <div className="tile-body" onClick={() => onNav(`/look/${outfit.slug}`)}>
-        <div className="tile-occ">{outfit.occasion_label} · {outfit.budget_tier}</div>
-        <div className="tile-title">{outfit.style_name}</div>
-        <div className="tile-meta">{(outfit.platforms || []).join(' · ')}</div>
+      <div className="h-scroll-row">
+        {items.map((it, idx) => (
+          <a
+            key={`${it.url}-${idx}`}
+            href={it.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shelf-card"
+          >
+            <div className="shelf-img">
+              <img src={assetUrl(it.image)} alt={it.name} loading="lazy" />
+            </div>
+            <div className="look-title">{it.name}</div>
+            <div className="look-brand">{it.brand}</div>
+            <div className="look-price-row">
+              <span>₹{Number(it.price).toLocaleString('en-IN')}</span>
+              {it.rating ? <span className="rating-chip">★ {it.rating}</span> : null}
+            </div>
+          </a>
+        ))}
       </div>
-    </article>
+    </section>
   );
 }
 
-export default function StorefrontHome({ data, wishlist, onToggleOutfit, onNav }) {
-  const [persona, setPersona] = useState('all');
-  const [budget, setBudget] = useState('all');
-  const [limit, setLimit] = useState(12);
+export default function StorefrontHome({ data, searchQuery, wishlist, onToggleOutfit, onNav }) {
+  const minP = data.priceRange?.min ?? 500;
+  const maxP = data.priceRange?.max ?? 10000;
+  const stepP = data.priceRange?.step ?? 250;
 
-  const outfits = data.catalog.outfits || [];
-  const cov = data.coverage_summary || {};
-  const hs = data.platform_registry?.health_summary || {};
-  const shelves = data.standalone_shelves || {};
+  const [maxBudget, setMaxBudget] = useState(maxP);
+  const [stageFilter, setStageFilter] = useState('ALL'); // ALL | NOW | 2027_FORECAST
+  const [sortBy, setSortBy] = useState('featured');
+  const gridRef = useRef(null);
 
-  const explore = useMemo(
-    () =>
-      outfits.filter((o) => {
-        if (persona !== 'all' && !(o.style_personas || []).includes(persona)) return false;
-        const tot = Number(o.total_inr || 0);
-        if (budget === 'under-1000' && tot >= 1000) return false;
-        if (budget === 'under-1500' && tot >= 1500) return false;
-        if (budget === '1500-2500' && (tot < 1500 || tot >= 2500)) return false;
-        if (budget === '2500-3000' && (tot < 2500 || tot > 3000)) return false;
-        return true;
-      }),
-    [outfits, persona, budget]
-  );
+  const scrollToLooks = (nextStage) => {
+    if (nextStage) setStageFilter(nextStage);
+    setTimeout(() => gridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+  };
+
+  const filteredLooks = useMemo(() => {
+    const q = (searchQuery || '').trim().toLowerCase();
+    let list = data.looks.filter((look) => {
+      if (look.price > maxBudget) return false;
+      if (stageFilter !== 'ALL' && look.trendStage !== stageFilter) return false;
+      if (q) {
+        const hay = [
+          look.title,
+          look.occasionLabel,
+          ...(look.brands || []),
+          ...(look.items || []).map((i) => i.name),
+        ]
+          .join(' ')
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    if (sortBy === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
+    if (sortBy === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
+    return list;
+  }, [data.looks, maxBudget, stageFilter, sortBy, searchQuery]);
+
+  const budgetPct = ((maxBudget - minP) / Math.max(1, maxP - minP)) * 100;
 
   return (
     <div>
+      {/* Editorial Hero Banner */}
       <section className="hero-banner">
-        <div className="hero-kicker">5 CATEGORY HUBS · 12 OCCASIONS · 50 INDIAN BRANDS (+ SAVANA) · CAP ≤ ₹3,000</div>
-        <h1>Curated looks &amp; standalone steals under ₹3,000.</h1>
-        <p className="hero-copy">
-          Shop directly from real Indian stores — zero commenting or DM gating. All{' '}
-          <strong>{hs.total_probed || 51}</strong> sites audited politely (
-          <strong>{hs.by_status?.LIVE || 0} Live</strong>,{' '}
-          <strong>{hs.by_status?.LIVE_HEADLESS || 0} Headless</strong>,{' '}
-          <strong>{hs.by_status?.NEEDS_MANUAL_CHECK || 0} Manual Check</strong>).
-        </p>
-        <div className="hero-stats">
-          <span className="stat-chip"><b>{cov.live_verified_count}</b> / {cov.target_outfits} Outfits Live</span>
-          <span className="stat-chip"><b>{cov.total_verified_catalog_items}</b> Verified Live Items</span>
-          <span className="stat-chip"><b>{data.catalog.distinct_platforms.length}</b> Active Live Stores</span>
-          <span className="stat-chip"><b>≤ ₹3,000</b> Hard Cap</span>
+        <div className="hero-frame">
+          <div className="hero-panel">
+            <img src={assetUrl('/models/partywear-02.jpg')} alt="Marigold satin lehenga editorial" />
+          </div>
+          <div className="hero-panel">
+            <img src={assetUrl('/models/brunch-and-cafe-02.jpg')} alt="Structured tan satchel editorial" />
+          </div>
+          <div className="hero-panel">
+            <img src={assetUrl('/models/festive-and-ethnic-02.jpg')} alt="Navy chanderi suit set editorial" />
+          </div>
+          <div className="hero-scrim">
+            <span className="hero-eyebrow">New Season Edit</span>
+            <h1 className="hero-title">Curated looks for every occasion.</h1>
+            <p className="hero-sub">Shop Western, Ethnic, Jewellery & Bags directly from your favourite Indian brands.</p>
+            <div className="hero-cta-row">
+              <button className="btn-primary" onClick={() => scrollToLooks('ALL')}>Explore Looks</button>
+              <button className="btn-outline-light" onClick={() => scrollToLooks('2027_FORECAST')}>2027 Forecast</button>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="shelf">
-        <div className="shelf-head">
-          <h2>Shop by Category Hub</h2>
-          <span className="shelf-sub">5 curated hubs spanning all 50 platforms (+ Savana)</span>
+      {/* 5 Category Visual Tiles */}
+      <section className="store-section">
+        <div className="section-head">
+          <div>
+            <h2 className="section-title">Shop by Category</h2>
+          </div>
         </div>
-        <div className="hub-grid">
-          {(data.category_hubs || []).map((h) => (
-            <button key={h.id} className="hub-card" onClick={() => onNav(`/hub/${h.id}`)}>
-              <span className="hub-emoji">{h.emoji}</span>
-              <div className="hub-title">{h.short_label}</div>
-              <div className="hub-desc">{h.description}</div>
-              <div className="hub-foot">
-                <span>{h.platform_count} brands</span>
-                <span>{h.verified_item_count} live →</span>
+        <div className="category-grid">
+          {data.hubs.map((hub) => (
+            <button key={hub.id} className="category-tile" onClick={() => onNav(`/hub/${hub.id}`)}>
+              <img src={assetUrl(HUB_COVERS[hub.id] || '/models/partywear-01.jpg')} alt={hub.shortLabel} loading="lazy" />
+              <div className="category-tile-overlay">
+                <div className="category-tile-name">{hub.shortLabel}</div>
+                <div className="category-tile-count">{hub.liveCount} {hub.liveCount === 1 ? 'edit' : 'edits'}</div>
               </div>
             </button>
           ))}
         </div>
       </section>
 
-      <section className="shelf">
-        <div className="shelf-head">
-          <h2>Shop by Occasion</h2>
-          <span className="shelf-sub">12 dedicated sections · 10 outfits planned each</span>
+      {/* Horizontal Occasion Strip */}
+      <section className="store-section">
+        <div className="section-head">
+          <div>
+            <h2 className="section-title">Browse by Occasion</h2>
+          </div>
         </div>
-        <div className="occasion-grid">
-          {data.occasion_sections.map((s) => (
-            <button key={s.id} className="occ-card" onClick={() => onNav(`/section/${s.id}`)}>
-              <div className="occ-thumb">
-                {s.preview_image ? (
-                  <img src={assetUrl(s.preview_image)} alt={s.short_label} loading="lazy" />
-                ) : (
-                  <span className="occ-emoji">{s.emoji}</span>
-                )}
-                <span className={`occ-live-badge ${s.live_verified ? '' : 'empty'}`}>
-                  {s.live_verified}/{s.total_target} LIVE
-                </span>
-              </div>
-              <div className="occ-body">
-                <div className="occ-title">{s.short_label}</div>
-                <div className="occ-count">{s.live_verified ? 'Browse live looks →' : 'Batch queued'}</div>
-              </div>
-            </button>
-          ))}
+        <div className="h-scroll-row">
+          {data.occasions
+            .filter((o) => o.liveCount > 0)
+            .map((occ) => (
+              <button key={occ.id} className="occasion-card" onClick={() => onNav(`/section/${occ.id}`)}>
+                <div className="occasion-img-wrap">
+                  <img src={assetUrl(occ.previewImage || '/models/partywear-01.jpg')} alt={occ.shortLabel} loading="lazy" />
+                </div>
+                <div className="occasion-name">{occ.shortLabel}</div>
+                <div className="occasion-meta">{occ.liveCount} {occ.liveCount === 1 ? 'look' : 'looks'}</div>
+              </button>
+            ))}
         </div>
       </section>
 
-      <section className="shelf">
-        <div className="shelf-head">
-          <h2>Shop by Style Vibe</h2>
-          <span className="shelf-sub">8 customer personas</span>
-        </div>
-        <div className="filter-bar">
-          <button className={`filter-pill ${persona === 'all' ? 'active' : ''}`} onClick={() => setPersona('all')}>
-            All Vibes
-          </button>
-          {data.customer_personas.map((p) => (
+      {/* Sticky Budget Slider & Filter Dock */}
+      <div className="filter-dock" ref={gridRef}>
+        <div className="filter-dock-inner">
+          <div className="pill-row">
+            <button className={`filter-pill ${stageFilter === 'ALL' ? 'active' : ''}`} onClick={() => setStageFilter('ALL')}>
+              All
+            </button>
+            <button className={`filter-pill ${stageFilter === 'NOW' ? 'active' : ''}`} onClick={() => setStageFilter('NOW')}>
+              Trending Now
+            </button>
             <button
-              key={p.id}
-              className={`filter-pill ${persona === p.id ? 'active' : ''}`}
-              onClick={() => setPersona(p.id)}
+              className={`filter-pill ${stageFilter === '2027_FORECAST' ? 'active' : ''}`}
+              onClick={() => setStageFilter('2027_FORECAST')}
             >
-              {p.label}
+              2027 Forecast
             </button>
-          ))}
-        </div>
-      </section>
+          </div>
 
-      <section className="shelf">
-        <div className="shelf-head">
-          <h2>Filter by Budget Tier</h2>
-          <span className="shelf-sub">4 quality-first tiers under ₹3,000</span>
+          <div className="budget-slider-group">
+            <label className="budget-label" htmlFor="budget-slider">
+              Budget <span>₹{maxBudget.toLocaleString('en-IN')}</span>
+            </label>
+            <input
+              id="budget-slider"
+              className="budget-range"
+              type="range"
+              min={minP}
+              max={maxP}
+              step={stepP}
+              value={maxBudget}
+              onChange={(e) => setMaxBudget(Number(e.target.value))}
+              style={{
+                background: `linear-gradient(to right, #171717 ${budgetPct}%, #eae6e0 ${budgetPct}%)`,
+              }}
+            />
+          </div>
+
+          <div className="filter-right">
+            <span className="live-count">{filteredLooks.length} {filteredLooks.length === 1 ? 'look' : 'looks'}</span>
+            <select className="sort-select" value={sortBy} onChange={(e) => setSortBy(e.target.value)} aria-label="Sort looks">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
         </div>
-        <div className="filter-bar">
-          {BUDGET_CHIPS.map(([id, lbl]) => (
+      </div>
+
+      {/* Main Editorial Look Grid */}
+      <section className="store-section" style={{ paddingTop: 26 }}>
+        {filteredLooks.length === 0 ? (
+          <div className="empty-box">
+            <p>No looks match this filter right now.</p>
             <button
-              key={id}
-              className={`filter-pill ${budget === id ? 'active' : ''}`}
-              onClick={() => setBudget(id)}
+              className="btn-ghost"
+              style={{ marginTop: 12 }}
+              onClick={() => {
+                setMaxBudget(maxP);
+                setStageFilter('ALL');
+              }}
             >
-              {lbl}
+              Reset filters
             </button>
-          ))}
-        </div>
-      </section>
-
-      {(shelves.jewellery || []).length > 0 && (
-        <section className="shelf">
-          <div className="shelf-head">
-            <h2>Jewellery &amp; Anti-Tarnish Picks</h2>
-            <span className="shelf-sub">Standalone spotlights — zero forced pairing</span>
           </div>
-          <div className="store-shelf-grid">
-            {shelves.jewellery.slice(0, 4).map((it) => <ItemTile key={it.item_id} item={it} />)}
-          </div>
-        </section>
-      )}
-
-      {(shelves.handbags || []).length > 0 && (
-        <section className="shelf">
-          <div className="shelf-head">
-            <h2>Handbags &amp; Everyday Essentials</h2>
-            <span className="shelf-sub">Chumbak, NewMe, Savana &amp; more</span>
-          </div>
-          <div className="store-shelf-grid">
-            {shelves.handbags.slice(0, 4).map((it) => <ItemTile key={it.item_id} item={it} />)}
-          </div>
-        </section>
-      )}
-
-      {(shelves.footwear_active_lounge || []).length > 0 && (
-        <section className="shelf">
-          <div className="shelf-head">
-            <h2>Footwear &amp; Active / Lounge Edit</h2>
-            <span className="shelf-sub">Modest thermal/active layers (Blissclub, Enamor) + footwear</span>
-          </div>
-          <div className="store-shelf-grid">
-            {shelves.footwear_active_lounge.slice(0, 4).map((it) => <ItemTile key={it.item_id} item={it} />)}
-          </div>
-        </section>
-      )}
-
-      <section className="shelf">
-        <div className="shelf-head">
-          <h2>Explore All Styled Looks ({explore.length})</h2>
-          <span className="shelf-sub">Showing {Math.min(limit, explore.length)} of {explore.length}</span>
-        </div>
-        {explore.length > 0 ? (
-          <div className="explore-grid">
-            {explore.slice(0, limit).map((o) => (
-              <LookTile
-                key={o.slug}
-                outfit={o}
-                saved={wishlist.outfits.includes(o.slug)}
+        ) : (
+          <div className="look-grid">
+            {filteredLooks.map((look) => (
+              <LookCard
+                key={look.slug}
+                look={look}
+                saved={wishlist.outfits.includes(look.slug)}
                 onToggleSave={onToggleOutfit}
-                onNav={onNav}
+                onOpen={(slug) => onNav(`/look/${slug}`)}
               />
             ))}
           </div>
-        ) : (
-          <div className="empty-state-box">
-            <h3>No styled looks match this filter yet</h3>
-            <p>Switch to &ldquo;All Under ₹3,000&rdquo; or check standalone finds in the 50 Brands Directory.</p>
-          </div>
-        )}
-        {explore.length > limit && (
-          <div className="load-more-wrap">
-            <button className="btn-load-more" onClick={() => setLimit((n) => n + 12)}>Load More</button>
-          </div>
         )}
       </section>
+
+      {/* Standalone Shelves */}
+      <ShelfRow title="Jewellery Picks" subtitle="Antique jhumkas, emerald drops & statement sets." items={data.shelves?.jewellery} />
+      <ShelfRow title="Bags & Accessories" subtitle="Structured silhouettes & retro accents." items={data.shelves?.handbags} />
+      <ShelfRow title="Footwear & Active" subtitle="Loafers, heels, breathable flares & everyday comfort." items={data.shelves?.activeFootwear} />
     </div>
   );
 }

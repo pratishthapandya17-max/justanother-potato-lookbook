@@ -1,8 +1,6 @@
 import React from 'react';
 
 export default function StoresDirectory({ data, onNav }) {
-  const hubMap = Object.fromEntries(data.hubs.map((h) => [h.id, h.shortLabel]));
-
   return (
     <div className="page-wrap">
       <div className="breadcrumb">
@@ -21,7 +19,7 @@ export default function StoresDirectory({ data, onNav }) {
           <a key={s.name} href={s.url || '#'} target="_blank" rel="noopener noreferrer" className="brand-card">
             <div className="brand-card-name">{s.name}</div>
             <div className="brand-card-meta">
-              {hubMap[s.hub] || 'Curated'} · {s.count} {s.count === 1 ? 'pick' : 'picks'}
+              {s.count} {s.count === 1 ? 'pick' : 'picks'}
             </div>
             <span className="brand-card-link">Visit Store →</span>
           </a>

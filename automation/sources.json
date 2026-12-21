@@ -1,0 +1,1136 @@
+{
+  "schema_version": "5.0-inr-women-only-sources",
+  "updated_at": "2026-12-21T17:20:49.702695+00:00",
+  "count": 102,
+  "sources": [
+    {
+      "name": "Oyela",
+      "prefix": "OYEL",
+      "base_url": "https://oyela.in",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Freakins",
+      "prefix": "FREA",
+      "base_url": "https://freakins.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [
+        "women-only-store"
+      ],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Sassafras",
+      "prefix": "SASS",
+      "base_url": "https://sassafras.in",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Bonkers Corner",
+      "prefix": "BONK",
+      "base_url": "https://www.bonkerscorner.com",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women",
+        "womens"
+      ],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Littlebox India",
+      "prefix": "LITT",
+      "base_url": "https://littleboxindia.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "AEOY",
+      "prefix": "AEOY",
+      "base_url": "https://aeoyofficial.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [
+        "new-arrivals"
+      ],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "OWND",
+      "prefix": "OWND",
+      "base_url": "https://ownd.in",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Vero Moda",
+      "prefix": "VERO",
+      "base_url": "https://www.veromoda.in",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [
+        "new-arrivals",
+        "bestsellers"
+      ],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "ONLY",
+      "prefix": "ONLY",
+      "base_url": "https://www.only.in",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Forever New",
+      "prefix": "FORE",
+      "base_url": "https://www.forevernew.co.in",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Kazo",
+      "prefix": "KAZO",
+      "base_url": "https://www.kazo.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Off Duty India",
+      "prefix": "OFFD",
+      "base_url": "https://offduty.in",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Idaho Clothing",
+      "prefix": "IDAH",
+      "base_url": "https://idaho-o.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "The Label Life",
+      "prefix": "THEL",
+      "base_url": "https://www.thelabellife.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [
+        "new-arrivals",
+        "women-only-store"
+      ],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Rareism",
+      "prefix": "RARE",
+      "base_url": "https://rareism.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Kraus Jeans",
+      "prefix": "KRAU",
+      "base_url": "https://www.krausjeans.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Global Republic",
+      "prefix": "GLOB",
+      "base_url": "https://globalrepublic.in",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "The Summer House",
+      "prefix": "THES",
+      "base_url": "https://thesummerhouse.in",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [
+        "bestsellers",
+        "women-only-store"
+      ],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Juniper",
+      "prefix": "JUNI",
+      "base_url": "https://www.juniperfashion.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Libas",
+      "prefix": "LIBA",
+      "base_url": "https://www.libas.in",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "modern-desi",
+      "default_sc": "contemporary-kurta-sets"
+    },
+    {
+      "name": "Aurelia",
+      "prefix": "AURE",
+      "base_url": "https://www.shopforaurelia.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "modern-desi",
+      "default_sc": "contemporary-kurta-sets"
+    },
+    {
+      "name": "Aachho",
+      "prefix": "AACH",
+      "base_url": "https://www.aachho.com",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "modern-desi",
+      "default_sc": "contemporary-kurta-sets"
+    },
+    {
+      "name": "Bunaai",
+      "prefix": "BUNA",
+      "base_url": "https://www.bunaai.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "modern-desi",
+      "default_sc": "contemporary-kurta-sets"
+    },
+    {
+      "name": "Fashor",
+      "prefix": "FASH",
+      "base_url": "https://www.fashor.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "modern-desi",
+      "default_sc": "contemporary-kurta-sets"
+    },
+    {
+      "name": "Suta",
+      "prefix": "SUTA",
+      "base_url": "https://suta.in",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [
+        "women-only-store"
+      ],
+      "default_c": "modern-desi",
+      "default_sc": "contemporary-kurta-sets"
+    },
+    {
+      "name": "Nicobar",
+      "prefix": "NICO",
+      "base_url": "https://www.nicobar.com",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "modern-desi",
+      "default_sc": "contemporary-kurta-sets"
+    },
+    {
+      "name": "trueBrowns",
+      "prefix": "TRUE",
+      "base_url": "https://www.truebrowns.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "modern-desi",
+      "default_sc": "contemporary-kurta-sets"
+    },
+    {
+      "name": "Okhai",
+      "prefix": "OKHA",
+      "base_url": "https://okhai.org",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [
+        "women-only-store"
+      ],
+      "default_c": "modern-desi",
+      "default_sc": "contemporary-kurta-sets"
+    },
+    {
+      "name": "Jaipur Morni",
+      "prefix": "JAIP",
+      "base_url": "https://jaipurmorni.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [
+        "new-arrivals",
+        "bestsellers",
+        "women-only-store"
+      ],
+      "default_c": "modern-desi",
+      "default_sc": "contemporary-kurta-sets"
+    },
+    {
+      "name": "Nalli",
+      "prefix": "NALL",
+      "base_url": "https://www.nalli.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [
+        "women-only-store"
+      ],
+      "default_c": "modern-desi",
+      "default_sc": "contemporary-kurta-sets"
+    },
+    {
+      "name": "Shobitam",
+      "prefix": "SHOB",
+      "base_url": "https://shobitam.in",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [
+        "women-only-store"
+      ],
+      "default_c": "modern-desi",
+      "default_sc": "contemporary-kurta-sets"
+    },
+    {
+      "name": "The Indian Ethnic Co",
+      "prefix": "THEI",
+      "base_url": "https://theindianethnicco.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [
+        "new-arrivals",
+        "women-only-store"
+      ],
+      "default_c": "modern-desi",
+      "default_sc": "contemporary-kurta-sets"
+    },
+    {
+      "name": "Mulmul",
+      "prefix": "MULM",
+      "base_url": "https://shopmulmul.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [
+        "women-only-store"
+      ],
+      "default_c": "modern-desi",
+      "default_sc": "contemporary-kurta-sets"
+    },
+    {
+      "name": "House of Fett",
+      "prefix": "HOUS",
+      "base_url": "https://houseoffett.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "modern-desi",
+      "default_sc": "contemporary-kurta-sets"
+    },
+    {
+      "name": "KALKI Fashion",
+      "prefix": "KALK",
+      "base_url": "https://in.kalkifashion.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [
+        "new-arrivals",
+        "bestsellers"
+      ],
+      "default_c": "modern-desi",
+      "default_sc": "contemporary-kurta-sets"
+    },
+    {
+      "name": "Voylla",
+      "prefix": "VOYL",
+      "base_url": "https://www.voylla.com",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "viral-jewels",
+      "default_sc": "sculptural-earrings-jhumkas"
+    },
+    {
+      "name": "Kushal's Fashion Jewellery",
+      "prefix": "KUSH",
+      "base_url": "https://www.kushals.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "viral-jewels",
+      "default_sc": "sculptural-earrings-jhumkas"
+    },
+    {
+      "name": "Rubans",
+      "prefix": "RUBA",
+      "base_url": "https://rubans.in",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "viral-jewels",
+      "default_sc": "sculptural-earrings-jhumkas"
+    },
+    {
+      "name": "Yellow Chimes",
+      "prefix": "YELL",
+      "base_url": "https://www.yellowchimes.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "viral-jewels",
+      "default_sc": "sculptural-earrings-jhumkas"
+    },
+    {
+      "name": "Chumbak",
+      "prefix": "CHUM",
+      "base_url": "https://www.chumbak.com",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "bags-for-women"
+      ],
+      "default_c": "it-bags-travel",
+      "default_sc": "shoulder-slouchy-totes"
+    },
+    {
+      "name": "Accessorize London",
+      "prefix": "ACCE",
+      "base_url": "https://accessorizelondon.in",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "it-bags-travel",
+      "default_sc": "shoulder-slouchy-totes"
+    },
+    {
+      "name": "Hidesign",
+      "prefix": "HIDE",
+      "base_url": "https://www.hidesign.com",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "it-bags-travel",
+      "default_sc": "shoulder-slouchy-totes"
+    },
+    {
+      "name": "Amama",
+      "prefix": "AMAM",
+      "base_url": "https://www.amama.in",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "viral-jewels",
+      "default_sc": "sculptural-earrings-jhumkas"
+    },
+    {
+      "name": "Isharya",
+      "prefix": "ISHA",
+      "base_url": "https://www.isharya.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "viral-jewels",
+      "default_sc": "sculptural-earrings-jhumkas"
+    },
+    {
+      "name": "Zariin",
+      "prefix": "ZARI",
+      "base_url": "https://zariin.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "viral-jewels",
+      "default_sc": "sculptural-earrings-jhumkas"
+    },
+    {
+      "name": "Quirksmith",
+      "prefix": "QUIR",
+      "base_url": "https://quirksmith.com",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "gifts-for-her"
+      ],
+      "default_c": "viral-jewels",
+      "default_sc": "sculptural-earrings-jhumkas"
+    },
+    {
+      "name": "Outhouse",
+      "prefix": "OUTH",
+      "base_url": "https://outhouse-jewellery.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [
+        "women-only-store"
+      ],
+      "default_c": "viral-jewels",
+      "default_sc": "sculptural-earrings-jhumkas"
+    },
+    {
+      "name": "The Messy Corner",
+      "prefix": "THEM",
+      "base_url": "https://themessycorner.in",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "gifts-for-her",
+        "lifestyle-accessories-for-women"
+      ],
+      "default_c": "it-bags-travel",
+      "default_sc": "shoulder-slouchy-totes"
+    },
+    {
+      "name": "Lavie",
+      "prefix": "LAVI",
+      "base_url": "https://www.lavieworld.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "it-bags-travel",
+      "default_sc": "shoulder-slouchy-totes"
+    },
+    {
+      "name": "Lino Perros",
+      "prefix": "LINO",
+      "base_url": "https://www.linoperros.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "it-bags-travel",
+      "default_sc": "shoulder-slouchy-totes"
+    },
+    {
+      "name": "Blissclub",
+      "prefix": "BLIS",
+      "base_url": "https://blissclub.com",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "studio-athleisure",
+      "default_sc": "sculpted-gym-pilates-sets"
+    },
+    {
+      "name": "Go Colors",
+      "prefix": "GOCO",
+      "base_url": "https://www.gocolors.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "modern-desi",
+      "default_sc": "contemporary-kurta-sets"
+    },
+    {
+      "name": "Enamor",
+      "prefix": "ENAM",
+      "base_url": "https://www.enamor.co.in",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [
+        "bestsellers",
+        "women-only-store"
+      ],
+      "default_c": "studio-athleisure",
+      "default_sc": "sculpted-gym-pilates-sets"
+    },
+    {
+      "name": "Jockey",
+      "prefix": "JOCK",
+      "base_url": "https://www.jockey.in",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "studio-athleisure",
+      "default_sc": "sculpted-gym-pilates-sets"
+    },
+    {
+      "name": "Kica",
+      "prefix": "KICA",
+      "base_url": "https://kicaactive.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "studio-athleisure",
+      "default_sc": "sculpted-gym-pilates-sets"
+    },
+    {
+      "name": "Silvertraq",
+      "prefix": "SILV",
+      "base_url": "https://silvertraq.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "studio-athleisure",
+      "default_sc": "sculpted-gym-pilates-sets"
+    },
+    {
+      "name": "Campus",
+      "prefix": "CAMP",
+      "base_url": "https://www.campusshoes.com",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "it-shoes",
+      "default_sc": "retro-chunky-sneakers"
+    },
+    {
+      "name": "Mochi",
+      "prefix": "MOCH",
+      "base_url": "https://www.mochishoes.com",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "it-shoes",
+      "default_sc": "retro-chunky-sneakers"
+    },
+    {
+      "name": "Needledust",
+      "prefix": "NEED",
+      "base_url": "https://www.needledust.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "it-shoes",
+      "default_sc": "retro-chunky-sneakers"
+    },
+    {
+      "name": "Paaduks",
+      "prefix": "PAAD",
+      "base_url": "https://paaduks.com",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "it-shoes",
+      "default_sc": "retro-chunky-sneakers"
+    },
+    {
+      "name": "Solethreads",
+      "prefix": "SOLE",
+      "base_url": "https://solethreads.com",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women-collection",
+        "women-core-collection",
+        "women-everyday-essentials",
+        "women-gym-collection",
+        "women-retro-collection",
+        "women-slippers"
+      ],
+      "default_c": "it-shoes",
+      "default_sc": "retro-chunky-sneakers"
+    },
+    {
+      "name": "Neeman's",
+      "prefix": "NEEM",
+      "base_url": "https://neemans.com",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "it-shoes",
+      "default_sc": "retro-chunky-sneakers"
+    },
+    {
+      "name": "Metro Shoes",
+      "prefix": "METR",
+      "base_url": "https://www.metroshoes.com",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "it-shoes",
+      "default_sc": "retro-chunky-sneakers"
+    },
+    {
+      "name": "Red Tape",
+      "prefix": "REDT",
+      "base_url": "https://redtape.com",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "it-shoes",
+      "default_sc": "retro-chunky-sneakers"
+    },
+    {
+      "name": "Inc.5",
+      "prefix": "INC",
+      "base_url": "https://inc5shop.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "it-shoes",
+      "default_sc": "retro-chunky-sneakers"
+    },
+    {
+      "name": "Blockhop",
+      "prefix": "BLOC",
+      "base_url": "https://www.blockhop.in",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Ego / Urbanic Alt - Burger Bae",
+      "prefix": "EGOU",
+      "base_url": "https://www.burgerbaeclothing.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Haute Sauce",
+      "prefix": "HAUT",
+      "base_url": "https://www.buyhautesauce.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Carlton London",
+      "prefix": "CARL",
+      "base_url": "https://www.carltonlondon.co.in",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Cava Athleisure",
+      "prefix": "CAVA",
+      "base_url": "https://www.cavaathleisure.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Clara",
+      "prefix": "CLAR",
+      "base_url": "https://www.clara.in",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Cotton Culture",
+      "prefix": "COTT",
+      "base_url": "https://www.cottonculture.co.in",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Cukoo",
+      "prefix": "CUKO",
+      "base_url": "https://www.cukoo.in",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Ethnic Plus",
+      "prefix": "ETHN",
+      "base_url": "https://www.ethnicplus.in",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Everstylish",
+      "prefix": "EVER",
+      "base_url": "https://www.everstylish.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Fabindia",
+      "prefix": "FABI",
+      "base_url": "https://www.fabindia.com",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Binks",
+      "prefix": "BINK",
+      "base_url": "https://www.getbinks.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "House of Chikankari",
+      "prefix": "HOUS",
+      "base_url": "https://www.houseofchikankari.in",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Inaya Accessories",
+      "prefix": "INAY",
+      "base_url": "https://www.inayaaccessories.com",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Jaipur Kurti",
+      "prefix": "JAIP",
+      "base_url": "https://www.jaipurkurti.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Joker & Witch",
+      "prefix": "JOKE",
+      "base_url": "https://www.jokerandwitch.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Laali Jaipur",
+      "prefix": "LAAL",
+      "base_url": "https://www.laalijaipur.com",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Miraggio",
+      "prefix": "MIRA",
+      "base_url": "https://www.miraggiolife.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Mokobara",
+      "prefix": "MOKO",
+      "base_url": "https://www.mokobara.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Monrow",
+      "prefix": "MONR",
+      "base_url": "https://www.monrow.in",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Outcast",
+      "prefix": "OUTC",
+      "base_url": "https://www.outcasts.in",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Qua Clothing",
+      "prefix": "QUAC",
+      "base_url": "https://www.qua.clothing",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Rustorange",
+      "prefix": "RUST",
+      "base_url": "https://www.rustorange.com",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Salty",
+      "prefix": "SALT",
+      "base_url": "https://www.salty.co.in",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Shop Gnist",
+      "prefix": "SHOP",
+      "base_url": "https://www.shopgnist.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Sukkhi",
+      "prefix": "SUKK",
+      "base_url": "https://www.sukkhi.com",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Teejh",
+      "prefix": "TEEJ",
+      "base_url": "https://www.teejh.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Terractive",
+      "prefix": "TERR",
+      "base_url": "https://www.terractive.in",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Theater",
+      "prefix": "THEA",
+      "base_url": "https://www.theater.xyz",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "The Cai Store",
+      "prefix": "THEC",
+      "base_url": "https://www.thecaistore.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Jodi Life",
+      "prefix": "JODI",
+      "base_url": "https://www.thejodilife.com",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "True Silver",
+      "prefix": "TRUE",
+      "base_url": "https://www.truesilver.co.in",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Uptownie",
+      "prefix": "UPTO",
+      "base_url": "https://www.uptownie.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "StyleCast / Virgio",
+      "prefix": "STYL",
+      "base_url": "https://www.virgio.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Voyage Eyewear",
+      "prefix": "VOYA",
+      "base_url": "https://www.voyageeyewear.com",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Zink London",
+      "prefix": "ZINK",
+      "base_url": "https://www.zinklondon.in",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Zouk",
+      "prefix": "ZOUK",
+      "base_url": "https://www.zouk.co.in",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "everyday-runway",
+      "default_sc": "trending-dresses"
+    }
+  ]
+}

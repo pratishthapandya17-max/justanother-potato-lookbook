@@ -1,8 +1,9 @@
 import React from 'react';
 import LookCard from './LookCard.jsx';
 
-export default function ClosetPage({ data, wishlist, onClear, onToggleOutfit, onNav }) {
-  const savedLooks = data.looks.filter((l) => wishlist.outfits.includes(l.slug));
+export default function ClosetPage({ indexData, allLite, wishlist, onClear, onToggleSave, onOpenLook, onNav }) {
+  const pool = allLite.length > 0 ? allLite : (indexData.featuredLooks || []);
+  const savedLooks = pool.filter((l) => wishlist.outfits.includes(l.id));
 
   return (
     <div className="page-wrap">
@@ -16,9 +17,7 @@ export default function ClosetPage({ data, wishlist, onClear, onToggleOutfit, on
           <h1 className="section-title">Saved Looks</h1>
           <p className="section-sub">Your personal shortlist saved on this device.</p>
         </div>
-        {savedLooks.length > 0 && (
-          <button className="btn-ghost" onClick={onClear}>Clear all</button>
-        )}
+        {savedLooks.length > 0 && <button className="btn-ghost" onClick={onClear}>Clear all</button>}
       </div>
       {savedLooks.length === 0 ? (
         <div className="empty-box">
@@ -28,13 +27,7 @@ export default function ClosetPage({ data, wishlist, onClear, onToggleOutfit, on
       ) : (
         <div className="look-grid">
           {savedLooks.map((look) => (
-            <LookCard
-              key={look.slug}
-              look={look}
-              saved
-              onToggleSave={onToggleOutfit}
-              onOpen={(slug) => onNav(`/look/${slug}`)}
-            />
+            <LookCard key={look.id} look={look} saved onToggleSave={onToggleSave} onOpen={onOpenLook} />
           ))}
         </div>
       )}

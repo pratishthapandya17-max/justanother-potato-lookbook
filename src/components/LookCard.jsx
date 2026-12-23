@@ -4,7 +4,8 @@ import { cdnSized } from '../utils/assetUrl.js';
 export default function LookCard({ look, saved, onToggleSave, onOpen }) {
   const isForecast = look.ts === 'F';
   const isSingleDirect = Number(look.pc || 1) === 1 && /^https?:\/\//i.test(look.u || '');
-  const tag = isForecast ? '2027 Edit' : Number(look.pc || 1) >= 2 ? 'Full Fit' : 'Trending';
+  const dropTag = look.dd ? `In ${look.dd.slice(8, 10)} Dec Drop` : '';
+  const tag = dropTag || (isForecast ? '2027 Edit' : Number(look.pc || 1) >= 2 ? 'Full Fit' : 'Trending');
   const priceNum = Number(look.p) || 0;
 
   const handleHeart = (e) => {
@@ -17,7 +18,7 @@ export default function LookCard({ look, saved, onToggleSave, onOpen }) {
     <>
       <div className="look-img-box">
         <img src={cdnSized(look.img, 600)} alt={look.t} loading="lazy" decoding="async" />
-        <span className={`look-tag ${isForecast ? 'forecast' : ''}`}>{tag}</span>
+        <span className={`look-tag ${dropTag ? 'in-drop' : isForecast ? 'forecast' : ''}`}>{tag}</span>
         {isSingleDirect && <span className="direct-badge">Shop on {look.b} ↗</span>}
         <button
           type="button"

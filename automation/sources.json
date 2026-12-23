@@ -1,7 +1,7 @@
 {
-  "schema_version": "5.0-inr-women-only-sources",
-  "updated_at": "2026-12-21T17:20:49.702695+00:00",
-  "count": 102,
+  "schema_version": "6.0-7-categories-inr-women-only",
+  "updated_at": "2026-12-23T08:11:43.051598+00:00",
+  "count": 113,
   "sources": [
     {
       "name": "Oyela",
@@ -10,7 +10,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -22,7 +22,7 @@
       "women_collections": [
         "women-only-store"
       ],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -32,7 +32,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -45,7 +45,7 @@
         "women",
         "womens"
       ],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -55,7 +55,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -67,7 +67,7 @@
       "women_collections": [
         "new-arrivals"
       ],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -77,7 +77,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -90,7 +90,7 @@
         "new-arrivals",
         "bestsellers"
       ],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -100,7 +100,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -110,7 +110,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -120,7 +120,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -132,7 +132,7 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -142,7 +142,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -155,7 +155,7 @@
         "new-arrivals",
         "women-only-store"
       ],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -165,7 +165,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -175,7 +175,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -185,7 +185,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -198,7 +198,7 @@
         "bestsellers",
         "women-only-store"
       ],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -208,7 +208,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -218,7 +218,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "modern-desi",
+      "default_c": "indian-wear",
       "default_sc": "contemporary-kurta-sets"
     },
     {
@@ -228,7 +228,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "modern-desi",
+      "default_c": "indian-wear",
       "default_sc": "contemporary-kurta-sets"
     },
     {
@@ -240,7 +240,7 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "modern-desi",
+      "default_c": "indian-wear",
       "default_sc": "contemporary-kurta-sets"
     },
     {
@@ -250,7 +250,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "modern-desi",
+      "default_c": "indian-wear",
       "default_sc": "contemporary-kurta-sets"
     },
     {
@@ -260,7 +260,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "modern-desi",
+      "default_c": "indian-wear",
       "default_sc": "contemporary-kurta-sets"
     },
     {
@@ -272,7 +272,7 @@
       "women_collections": [
         "women-only-store"
       ],
-      "default_c": "modern-desi",
+      "default_c": "indian-wear",
       "default_sc": "contemporary-kurta-sets"
     },
     {
@@ -284,7 +284,7 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "modern-desi",
+      "default_c": "indian-wear",
       "default_sc": "contemporary-kurta-sets"
     },
     {
@@ -294,7 +294,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "modern-desi",
+      "default_c": "indian-wear",
       "default_sc": "contemporary-kurta-sets"
     },
     {
@@ -306,7 +306,7 @@
       "women_collections": [
         "women-only-store"
       ],
-      "default_c": "modern-desi",
+      "default_c": "indian-wear",
       "default_sc": "contemporary-kurta-sets"
     },
     {
@@ -320,7 +320,7 @@
         "bestsellers",
         "women-only-store"
       ],
-      "default_c": "modern-desi",
+      "default_c": "indian-wear",
       "default_sc": "contemporary-kurta-sets"
     },
     {
@@ -332,7 +332,7 @@
       "women_collections": [
         "women-only-store"
       ],
-      "default_c": "modern-desi",
+      "default_c": "indian-wear",
       "default_sc": "contemporary-kurta-sets"
     },
     {
@@ -344,7 +344,7 @@
       "women_collections": [
         "women-only-store"
       ],
-      "default_c": "modern-desi",
+      "default_c": "indian-wear",
       "default_sc": "contemporary-kurta-sets"
     },
     {
@@ -357,7 +357,7 @@
         "new-arrivals",
         "women-only-store"
       ],
-      "default_c": "modern-desi",
+      "default_c": "indian-wear",
       "default_sc": "contemporary-kurta-sets"
     },
     {
@@ -369,7 +369,7 @@
       "women_collections": [
         "women-only-store"
       ],
-      "default_c": "modern-desi",
+      "default_c": "indian-wear",
       "default_sc": "contemporary-kurta-sets"
     },
     {
@@ -379,7 +379,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "modern-desi",
+      "default_c": "indian-wear",
       "default_sc": "contemporary-kurta-sets"
     },
     {
@@ -392,7 +392,7 @@
         "new-arrivals",
         "bestsellers"
       ],
-      "default_c": "modern-desi",
+      "default_c": "indian-wear",
       "default_sc": "contemporary-kurta-sets"
     },
     {
@@ -404,7 +404,7 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "viral-jewels",
+      "default_c": "jewellery",
       "default_sc": "sculptural-earrings-jhumkas"
     },
     {
@@ -414,7 +414,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "viral-jewels",
+      "default_c": "jewellery",
       "default_sc": "sculptural-earrings-jhumkas"
     },
     {
@@ -424,7 +424,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "viral-jewels",
+      "default_c": "jewellery",
       "default_sc": "sculptural-earrings-jhumkas"
     },
     {
@@ -434,7 +434,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "viral-jewels",
+      "default_c": "jewellery",
       "default_sc": "sculptural-earrings-jhumkas"
     },
     {
@@ -446,7 +446,7 @@
       "women_collections": [
         "bags-for-women"
       ],
-      "default_c": "it-bags-travel",
+      "default_c": "handbags",
       "default_sc": "shoulder-slouchy-totes"
     },
     {
@@ -456,7 +456,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "it-bags-travel",
+      "default_c": "handbags",
       "default_sc": "shoulder-slouchy-totes"
     },
     {
@@ -468,7 +468,7 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "it-bags-travel",
+      "default_c": "handbags",
       "default_sc": "shoulder-slouchy-totes"
     },
     {
@@ -478,7 +478,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "viral-jewels",
+      "default_c": "jewellery",
       "default_sc": "sculptural-earrings-jhumkas"
     },
     {
@@ -488,7 +488,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "viral-jewels",
+      "default_c": "jewellery",
       "default_sc": "sculptural-earrings-jhumkas"
     },
     {
@@ -498,7 +498,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "viral-jewels",
+      "default_c": "jewellery",
       "default_sc": "sculptural-earrings-jhumkas"
     },
     {
@@ -510,7 +510,7 @@
       "women_collections": [
         "gifts-for-her"
       ],
-      "default_c": "viral-jewels",
+      "default_c": "jewellery",
       "default_sc": "sculptural-earrings-jhumkas"
     },
     {
@@ -522,7 +522,7 @@
       "women_collections": [
         "women-only-store"
       ],
-      "default_c": "viral-jewels",
+      "default_c": "jewellery",
       "default_sc": "sculptural-earrings-jhumkas"
     },
     {
@@ -535,7 +535,7 @@
         "gifts-for-her",
         "lifestyle-accessories-for-women"
       ],
-      "default_c": "it-bags-travel",
+      "default_c": "handbags",
       "default_sc": "shoulder-slouchy-totes"
     },
     {
@@ -545,7 +545,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "it-bags-travel",
+      "default_c": "handbags",
       "default_sc": "shoulder-slouchy-totes"
     },
     {
@@ -555,7 +555,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "it-bags-travel",
+      "default_c": "handbags",
       "default_sc": "shoulder-slouchy-totes"
     },
     {
@@ -567,8 +567,8 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "studio-athleisure",
-      "default_sc": "sculpted-gym-pilates-sets"
+      "default_c": "western-wear",
+      "default_sc": "trending-dresses"
     },
     {
       "name": "Go Colors",
@@ -577,7 +577,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "modern-desi",
+      "default_c": "indian-wear",
       "default_sc": "contemporary-kurta-sets"
     },
     {
@@ -590,8 +590,8 @@
         "bestsellers",
         "women-only-store"
       ],
-      "default_c": "studio-athleisure",
-      "default_sc": "sculpted-gym-pilates-sets"
+      "default_c": "western-wear",
+      "default_sc": "trending-dresses"
     },
     {
       "name": "Jockey",
@@ -602,8 +602,8 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "studio-athleisure",
-      "default_sc": "sculpted-gym-pilates-sets"
+      "default_c": "western-wear",
+      "default_sc": "trending-dresses"
     },
     {
       "name": "Kica",
@@ -612,8 +612,8 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "studio-athleisure",
-      "default_sc": "sculpted-gym-pilates-sets"
+      "default_c": "western-wear",
+      "default_sc": "trending-dresses"
     },
     {
       "name": "Silvertraq",
@@ -622,8 +622,8 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "studio-athleisure",
-      "default_sc": "sculpted-gym-pilates-sets"
+      "default_c": "western-wear",
+      "default_sc": "trending-dresses"
     },
     {
       "name": "Campus",
@@ -634,7 +634,7 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "it-shoes",
+      "default_c": "footwear",
       "default_sc": "retro-chunky-sneakers"
     },
     {
@@ -646,7 +646,7 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "it-shoes",
+      "default_c": "footwear",
       "default_sc": "retro-chunky-sneakers"
     },
     {
@@ -656,7 +656,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "it-shoes",
+      "default_c": "footwear",
       "default_sc": "retro-chunky-sneakers"
     },
     {
@@ -668,7 +668,7 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "it-shoes",
+      "default_c": "footwear",
       "default_sc": "retro-chunky-sneakers"
     },
     {
@@ -685,7 +685,7 @@
         "women-retro-collection",
         "women-slippers"
       ],
-      "default_c": "it-shoes",
+      "default_c": "footwear",
       "default_sc": "retro-chunky-sneakers"
     },
     {
@@ -697,7 +697,7 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "it-shoes",
+      "default_c": "footwear",
       "default_sc": "retro-chunky-sneakers"
     },
     {
@@ -709,7 +709,7 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "it-shoes",
+      "default_c": "footwear",
       "default_sc": "retro-chunky-sneakers"
     },
     {
@@ -721,7 +721,7 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "it-shoes",
+      "default_c": "footwear",
       "default_sc": "retro-chunky-sneakers"
     },
     {
@@ -731,7 +731,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "it-shoes",
+      "default_c": "footwear",
       "default_sc": "retro-chunky-sneakers"
     },
     {
@@ -741,7 +741,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -751,7 +751,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -761,7 +761,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -773,7 +773,7 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -783,7 +783,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -793,7 +793,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -805,7 +805,7 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -815,7 +815,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -825,7 +825,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -835,7 +835,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -847,7 +847,7 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -857,7 +857,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -869,7 +869,7 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -881,7 +881,7 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -891,7 +891,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -901,7 +901,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -913,7 +913,7 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -923,7 +923,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -933,7 +933,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -945,7 +945,7 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -955,7 +955,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -967,7 +967,7 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -979,7 +979,7 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -989,7 +989,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -999,7 +999,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -1011,7 +1011,7 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -1021,7 +1021,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -1033,7 +1033,7 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -1043,7 +1043,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -1053,7 +1053,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -1065,7 +1065,7 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -1075,7 +1075,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -1085,7 +1085,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -1095,7 +1095,7 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -1107,7 +1107,7 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -1119,7 +1119,7 @@
       "women_collections": [
         "women"
       ],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
     },
     {
@@ -1129,8 +1129,134 @@
       "currency": "INR",
       "gender_type": "WOMEN_ONLY_STORE",
       "women_collections": [],
-      "default_c": "everyday-runway",
+      "default_c": "western-wear",
       "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Belliskey",
+      "prefix": "BELL",
+      "base_url": "https://belliskey.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [
+        "women"
+      ],
+      "default_c": "western-wear",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Savanya",
+      "prefix": "SAVA",
+      "base_url": "https://savanya.co.in",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "western-wear",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Label S4U",
+      "prefix": "LABE",
+      "base_url": "https://label-s4u.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [
+        "co-ords"
+      ],
+      "default_c": "western-wear",
+      "default_sc": "trending-dresses"
+    },
+    {
+      "name": "Jewel Panda",
+      "prefix": "JEWE",
+      "base_url": "https://jewelpanda.in",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "womens-rings"
+      ],
+      "default_c": "jewellery",
+      "default_sc": "contemporary-kurta-sets"
+    },
+    {
+      "name": "Topco Silver",
+      "prefix": "TOPC",
+      "base_url": "https://topcosilver.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "jewellery",
+      "default_sc": "contemporary-kurta-sets"
+    },
+    {
+      "name": "Revolte Fashion",
+      "prefix": "REVO",
+      "base_url": "https://revolte.fashion",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [
+        "handbags"
+      ],
+      "default_c": "handbags",
+      "default_sc": "contemporary-kurta-sets"
+    },
+    {
+      "name": "Weaving Mystery",
+      "prefix": "WEAV",
+      "base_url": "https://weavingmystery.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [
+        "sling-bags"
+      ],
+      "default_c": "handbags",
+      "default_sc": "contemporary-kurta-sets"
+    },
+    {
+      "name": "Artklim",
+      "prefix": "ARTK",
+      "base_url": "https://artklim.com",
+      "currency": "INR",
+      "gender_type": "WOMEN_ONLY_STORE",
+      "women_collections": [],
+      "default_c": "handbags",
+      "default_sc": "contemporary-kurta-sets"
+    },
+    {
+      "name": "Walkaroo",
+      "prefix": "WALK",
+      "base_url": "https://walkaroo.in",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "womens-shoes"
+      ],
+      "default_c": "footwear",
+      "default_sc": "contemporary-kurta-sets"
+    },
+    {
+      "name": "Zaisha",
+      "prefix": "ZAIS",
+      "base_url": "https://zaisha.co.in",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "new-arrivals"
+      ],
+      "default_c": "jewellery",
+      "default_sc": "contemporary-kurta-sets"
+    },
+    {
+      "name": "Prashanti Sarees",
+      "prefix": "PRAS",
+      "base_url": "https://prashantisarees.com",
+      "currency": "INR",
+      "gender_type": "MIXED_GENDER_STORE",
+      "women_collections": [
+        "new-arrivals"
+      ],
+      "default_c": "indian-wear",
+      "default_sc": "contemporary-kurta-sets"
     }
   ]
 }

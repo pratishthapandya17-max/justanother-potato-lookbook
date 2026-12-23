@@ -1,3 +1,6 @@
+/* global __BUILD_ID__ */
+const BUILD_STAMP = typeof __BUILD_ID__ !== 'undefined' ? __BUILD_ID__ : 'dev';
+
 /**
  * Resolve any public/ asset or JSON path against Vite's configured BASE_URL.
  *  - Leaves external http://, https://, and data: URIs completely UNCHANGED.
@@ -10,6 +13,23 @@ export function assetUrl(path) {
   const normalizedBase = base.endsWith('/') ? base : `${base}/`;
   const normalizedPath = String(path).replace(/^\/+/, '');
   return `${normalizedBase}${normalizedPath}`;
+}
+
+/**
+ * Append build-time cache-busting query string (?v=__BUILD_ID__) for mobile-live JSON freshness.
+ */
+export function dataUrl(path) {
+  const baseResolved = assetUrl(path);
+  if (!baseResolved) return '';
+  const sep = baseResolved.includes('?') ? '&' : '?';
+  return `${baseResolved}${sep}v=${encodeURIComponent(BUILD_STAMP)}`;
+}
+
+/**
+ * Always fetch fresh JSON bypassing browser/CDN mobile caches.
+ */
+export function fetchFreshJson(path) {
+  return fetch(dataUrl(path), { cache: 'no-store' });
 }
 
 /**

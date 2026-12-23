@@ -22,7 +22,7 @@ export default function LookDetailPage({ slug, allLite, loadShard, wishlist, onT
         if (found && active) { setLook(found); setLoading(false); return; }
       }
       // Fallback: check known category shards sequentially if deep-linked without ?c=
-      const fallbackCats = ['full-fits', 'modern-desi', 'everyday-runway', 'every-body', 'studio-athleisure', 'it-shoes', 'it-bags-travel', 'viral-jewels', 'style-add-ons', 'fresh-drops'];
+      const fallbackCats = ['indian-wear', 'western-wear', 'belts-scarves-more', 'watches-wearables', 'footwear', 'jewellery', 'handbags'];
       for (const cs of fallbackCats) {
         if (cs === targetCat) continue;
         const items = await loadShard(cs);

@@ -27,7 +27,7 @@ body {
   color: var(--ink);
   font-size: 14px;
   line-height: 1.5;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
@@ -57,8 +57,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 60;
-  background: rgba(255, 255, 255, 0.94);
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
 }
@@ -184,7 +184,7 @@ h1, h2, h3, h4, p { margin: 0; }
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.35);
-  z-index: 90;
+  z-index: 1100;
   display: flex;
   justify-content: flex-end;
 }
@@ -397,52 +397,6 @@ h1, h2, h3, h4, p { margin: 0; }
   white-space: nowrap;
 }
 
-/* 5 Category Visual Tiles */
-.category-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 14px;
-}
-.category-tile {
-  position: relative;
-  aspect-ratio: 3 / 4;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: var(--surface);
-  border: none;
-  padding: 0;
-  text-align: left;
-  cursor: pointer;
-}
-.category-tile img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  transition: transform 0.55s ease;
-}
-.category-tile:hover img { transform: scale(1.05); }
-.category-tile-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(16, 14, 14, 0.72) 0%, rgba(16, 14, 14, 0.04) 55%);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 16px;
-  color: #fff;
-}
-.category-tile-name {
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.25;
-}
-.category-tile-count {
-  font-size: 11px;
-  opacity: 0.85;
-  margin-top: 3px;
-}
-
 /* Horizontal Occasion Strip */
 .h-scroll-row {
   display: flex;
@@ -497,7 +451,7 @@ h1, h2, h3, h4, p { margin: 0; }
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  margin-top: 36px;
+  margin-top: 24px;
 }
 .filter-dock-inner {
   max-width: var(--max-w);
@@ -955,7 +909,6 @@ h1, h2, h3, h4, p { margin: 0; }
 
 /* Responsive */
 @media (max-width: 1024px) {
-  .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .look-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .brand-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .detail-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
@@ -972,14 +925,6 @@ h1, h2, h3, h4, p { margin: 0; }
   .hero-panel:nth-child(3) { display: none; }
   .store-section { padding: 28px 14px 0; }
   .page-wrap { padding: 16px 14px 48px; }
-  .category-grid {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 44%;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .category-grid::-webkit-scrollbar { display: none; }
   .look-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px; }
   .brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .filter-dock-inner { padding: 10px 14px; gap: 10px; }
@@ -1214,3 +1159,1456 @@ h1, h2, h3, h4, p { margin: 0; }
   .dual-slider-wrap { max-width: none; width: 100%; }
   .num-inp { width: 62px; }
 }
+
+/* ===== Editorial 3-Zone Split Categories Panel (Warm Ivory / Charcoal Minimalist) ===== */
+.ed-mega-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: #FAF8F4;
+  border-top: 1px solid #E6E0D7;
+  border-bottom: 1px solid #E6E0D7;
+  box-shadow: 0 24px 60px rgba(24, 20, 16, 0.14);
+  z-index: 1001;
+  animation: edFadeIn 0.16s ease-out;
+}
+.ed-mega-panel::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -12px;
+  height: 12px;
+}
+@keyframes edFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.ed-mega-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 28px 28px 30px;
+  display: grid;
+  grid-template-columns: 26% 48% 26%;
+  gap: 0;
+  align-items: stretch;
+}
+.ed-left-rail {
+  padding-right: 26px;
+  border-right: 1px solid #E6E0D7;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ed-rail-kicker {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8A8177;
+  padding: 0 4px 10px;
+}
+.ed-rail-item {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 6px 10px 4px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid transparent;
+  text-align: left;
+  cursor: pointer;
+  color: #4B453F;
+  transition: color 0.18s ease, border-color 0.2s ease, padding-left 0.18s ease;
+}
+.ed-rail-item:hover,
+.ed-rail-item.active {
+  color: #161412;
+  border-bottom-color: #161412;
+  padding-left: 10px;
+}
+.ed-rail-name {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.ed-rail-count {
+  font-size: 11px;
+  font-weight: 500;
+  color: #8A8177;
+  font-variant-numeric: tabular-nums;
+}
+.ed-rail-item.active .ed-rail-count {
+  color: #161412;
+}
+.ed-center-zone {
+  padding: 0 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-width: 0;
+}
+.ed-center-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.ed-center-title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 500;
+  color: #161412;
+  margin: 0;
+}
+.ed-center-all {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6B6258;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.ed-center-all:hover { color: #161412; }
+.ed-sub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.ed-sub-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  background: #F2EEE7;
+  border: 1px solid #E5DFD5;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+  color: #1E1B18;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+.ed-sub-card:hover {
+  background: #FFFFFF;
+  border-color: #1E1B18;
+  transform: translateY(-1px);
+}
+.ed-sub-label {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.ed-sub-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  font-size: 11px;
+  color: #7D746A;
+}
+.ed-sub-arrow {
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  color: #1E1B18;
+}
+.ed-sub-card:hover .ed-sub-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+.ed-right-spot {
+  padding-left: 26px;
+  border-left: 1px solid #E6E0D7;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ed-spot-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+.ed-spot-img-wrap {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #EFEAE1;
+  border: 1px solid #E5DFD5;
+}
+.ed-spot-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.45s ease;
+}
+.ed-spot-card:hover .ed-spot-img-wrap img { transform: scale(1.04); }
+.ed-spot-meta {
+  padding-top: 8px;
+}
+.ed-spot-brand {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7D746A;
+}
+.ed-spot-title {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #1E1B18;
+  margin-top: 2px;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ed-spot-cta {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid #1C1917;
+  background: #1C1917;
+  color: #FAF8F4;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: opacity 0.16s ease;
+}
+.ed-spot-cta:hover { opacity: 0.88; }
+
+/* Mobile Editorial Accordion Rows (40x40 rounded thumbnails) */
+.mob-acc-item {
+  border-bottom: 1px solid #ECE7DF;
+}
+.mob-acc-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 2px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: #1A1816;
+}
+.mob-acc-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: center top;
+  background: #EFEAE1;
+  border: 1px solid #E5DFD5;
+  flex-shrink: 0;
+}
+.mob-acc-text {
+  flex: 1;
+  min-width: 0;
+}
+.mob-acc-title {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.mob-acc-count {
+  font-size: 11px;
+  color: #7D746A;
+  margin-top: 1px;
+}
+.mob-acc-chev {
+  font-size: 16px;
+  color: #6B6258;
+  transition: transform 0.2s ease;
+}
+.mob-acc-chev.open { transform: rotate(90deg); }
+.mob-acc-body {
+  padding: 2px 0 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.drawer-nav .mob-sub-pill {
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: #F2EEE7;
+  border: 1px solid #E5DFD5;
+  font-size: 12px;
+  font-weight: 500;
+  color: #1E1B18;
+  cursor: pointer;
+}
+.drawer-nav .mob-sub-pill:hover {
+  background: #E8E2D7;
+}
+.drawer-nav .mob-sub-pill.all,
+.drawer-nav .mob-sub-pill.all:hover {
+  background: #1C1917;
+  color: #FAF8F4;
+  border-color: #1C1917;
+}
+
+/* ===== Subtle Exclusive Today's Drop Nav Accent ===== */
+.header-links .nav-drop-pill {
+  color: #F4CB6F;
+  font-weight: 700;
+}
+.ed-rail-item.exclusive .ed-rail-name {
+  color: #F4CB6F;
+  font-weight: 700;
+}
+
+/* =====================================================================
+   MIDNIGHT STARLIGHT DRESSING ROOM — LUXE DARK EDITORIAL DESIGN SYSTEM
+   Palette: #141833 Indigo | #232A52 Sapphire | #4E1633 Royal Wine Plum
+            #D4A44A Antique Lantern Gold | #F4CB6F Candlelight Gold
+            #FAF0DB Warm Parchment Ivory | #D8C39C Champagne Mist
+   ===================================================================== */
+:root {
+  --bg-canvas: #141833;
+  --bg-surface: #232A52;
+  --bg-surface-deep: #10132A;
+  --bg-velvet: #4E1633;
+  --bg-velvet-hover: #7B244B;
+  --bg-wood-depth: #2D1B18;
+  --border-gold: #D4A44A;
+  --border-subtle: rgba(212, 164, 74, 0.24);
+  --gold-glow: #F4CB6F;
+  --text-primary: #FAF0DB;
+  --text-muted: #D8C39C;
+  /* Restrained jewel micro-accents */
+  --jewel-rose: #D95C97;
+  --jewel-peri: #6892DC;
+  --jewel-teal: #2A9A91;
+  --jewel-amethyst: #9664C6;
+  --jewel-ruby: #B92B44;
+  /* Map legacy variables cleanly so EVERY component inherits Midnight Starlight */
+  --ivory: #141833;
+  --paper: #232A52;
+  --sand: #10132A;
+  --cream: #1B2042;
+  --ink: #FAF0DB;
+  --ink-soft: #EBDDC0;
+  --muted: #D8C39C;
+  --line: rgba(212, 164, 74, 0.24);
+  --line-strong: rgba(212, 164, 74, 0.55);
+  --wine: #4E1633;
+  --wine-deep: #3A0F26;
+  --accent: #F4CB6F;
+  --accent-hover: #D4A44A;
+  --gold: #D4A44A;
+  --soft-hover: #2E3668;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+html, body {
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(ellipse 100% 520px at 50% 0%, #232A52 0%, #141833 70%);
+  background-repeat: no-repeat;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.app-shell {
+  min-height: 100vh;
+  background: transparent;
+  color: var(--text-primary);
+}
+.state-screen {
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+}
+.loader-dot {
+  background: var(--gold-glow);
+}
+
+/* Announcement Velvet Bar */
+.glam-velvet-bar {
+  background: var(--bg-velvet);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 9px 14px;
+  border-bottom: 1px solid rgba(212, 164, 74, 0.45);
+}
+
+/* Sticky Midnight Header (z-index 1000+, zero parent overflow:hidden!) */
+.site-header.glam-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(20, 24, 51, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: 0 6px 24px rgba(10, 12, 26, 0.55);
+  overflow: visible;
+}
+.glam-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--gold-glow);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+.glam-wordmark:hover { color: var(--text-primary); }
+.glam-glyph { flex-shrink: 0; filter: drop-shadow(0 0 6px rgba(244, 203, 111, 0.45)); }
+
+.header-links button,
+.header-links .nav-home-link,
+.header-links .nav-drop-pill {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 6px 2px;
+  border-radius: 0;
+  box-shadow: none;
+  cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+.header-links button:hover,
+.header-links button.active,
+.header-links .nav-home-link.active,
+.header-links .nav-drop-pill.active {
+  color: var(--gold-glow);
+  border-bottom-color: var(--gold-glow);
+  background: none;
+}
+.header-actions .icon-btn {
+  color: var(--text-primary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+.header-actions .icon-btn:hover {
+  color: var(--gold-glow);
+  background: rgba(244, 203, 111, 0.1);
+  border-color: var(--border-subtle);
+}
+.icon-badge {
+  background: var(--gold-glow);
+  color: #141833;
+  font-weight: 800;
+}
+
+.header-search-bar {
+  background: var(--bg-surface-deep);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-gold);
+}
+.header-search-inner {
+  color: var(--gold-glow);
+}
+.header-search-inner input {
+  color: var(--text-primary);
+  background: transparent;
+}
+.header-search-inner input::placeholder { color: rgba(216, 195, 156, 0.65); }
+.search-clear { color: var(--gold-glow); }
+
+/* ===== HOME SHELL & STARRY MIDNIGHT HERO ===== */
+.glam-home {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 20px 64px;
+}
+.glam-hero {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 164, 74, 0.45);
+  background-color: var(--bg-surface);
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 22%, rgba(244, 203, 111, 0.08) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 22% 70%, rgba(244, 203, 111, 0.07) 50%, transparent 100%),
+    radial-gradient(2px 2px at 41% 18%, rgba(244, 203, 111, 0.07) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 63% 32%, rgba(250, 240, 219, 0.06) 50%, transparent 100%),
+    radial-gradient(2px 2px at 79% 64%, rgba(244, 203, 111, 0.08) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 91% 25%, rgba(244, 203, 111, 0.07) 50%, transparent 100%),
+    radial-gradient(1px 1px at 52% 82%, rgba(250, 240, 219, 0.06) 50%, transparent 100%),
+    radial-gradient(1px 1px at 14% 48%, rgba(250, 240, 219, 0.05) 50%, transparent 100%),
+    linear-gradient(130deg, #10132A 0%, #232A52 46%, #4E1633 100%);
+  margin-bottom: 24px;
+  box-shadow: 0 20px 44px rgba(10, 12, 26, 0.65), 0 4px 12px rgba(45, 27, 24, 0.45);
+}
+.glam-hero-inner {
+  padding: 28px 34px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.glam-hero-eyebrow {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--gold-glow);
+  margin-bottom: 8px;
+}
+.glam-hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--text-primary);
+  margin: 0 0 12px;
+}
+.glam-hero-title em {
+  font-style: italic;
+  color: var(--gold-glow);
+  font-weight: 600;
+}
+.glam-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.glam-stat-pill {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(20, 24, 51, 0.55);
+  border: 1px solid rgba(212, 164, 74, 0.48);
+  color: var(--text-primary);
+}
+.glam-cta-btn {
+  padding: 13px 26px;
+  border-radius: 6px;
+  border: 1px solid var(--gold-glow);
+  background: var(--gold-glow);
+  color: #141833;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+  box-shadow: 0 8px 24px rgba(244, 203, 111, 0.25);
+}
+.glam-cta-btn:hover {
+  background: #FAF0DB;
+  border-color: #FAF0DB;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(244, 203, 111, 0.35);
+}
+
+/* Section Headers */
+.glam-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.glam-section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+.glam-section-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 4px 0 0;
+}
+.glam-outline-btn {
+  padding: 8px 16px;
+  border-radius: 5px;
+  border: 1px solid var(--border-gold);
+  background: rgba(35, 42, 82, 0.6);
+  color: var(--gold-glow);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.glam-outline-btn:hover {
+  background: var(--bg-velvet-hover);
+  border-color: var(--gold-glow);
+  color: var(--text-primary);
+}
+
+/* Date-Jump Filter Bar & Gold-Ruled Date Dividers */
+.glam-date-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.glam-date-chip {
+  padding: 7px 14px;
+  border-radius: 5px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.glam-date-chip:hover {
+  background: var(--bg-velvet-hover);
+  border-color: var(--border-gold);
+  color: var(--gold-glow);
+}
+.glam-date-chip.active {
+  background: var(--bg-velvet);
+  color: var(--gold-glow);
+  border-color: var(--gold-glow);
+}
+.glam-tap-cue {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+  margin: 0 0 18px;
+}
+.glam-date-group { margin-bottom: 34px; }
+.glam-date-divider {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 18px;
+}
+.glam-date-heading {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.glam-gold-rule {
+  flex: 1;
+  min-width: 24px;
+  height: 1px;
+  background: var(--border-gold);
+  opacity: 0.65;
+}
+.glam-looks-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border-gold);
+  background: var(--bg-velvet);
+  color: var(--gold-glow);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ===== STRAIGHT 3:4 WARDROBE MIRROR CARDS (0deg, zero visible badges!) ===== */
+.glam-looks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.glam-look-card {
+  position: relative;
+  transform: none;
+  background: var(--bg-surface);
+  border: 1px solid rgba(212, 164, 74, 0.28);
+  border-radius: 8px;
+  overflow: visible;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  box-shadow: 0 10px 26px rgba(10, 12, 26, 0.45), 0 2px 6px rgba(45, 27, 24, 0.35);
+}
+.glam-look-card:hover {
+  border-color: var(--gold-glow);
+  box-shadow: 0 8px 28px rgba(244, 203, 111, 0.16), 0 16px 36px rgba(10, 12, 26, 0.65);
+}
+.glam-mirror-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 7px 7px 0 0;
+  background: var(--bg-surface-deep);
+}
+.glam-model-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+/* Subtle warm lantern gleam sweep on hover */
+.glam-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(244, 203, 111, 0.14) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.65s ease;
+  z-index: 5;
+}
+.glam-look-card:hover .glam-sheen { transform: translateX(120%); }
+
+/* INVISIBLE Direct-Tap Bounding-Box Garment Hit Zones (ZERO dots/numbers at rest!) */
+.glam-hit-zone {
+  position: absolute;
+  display: block;
+  background: transparent;
+  border: 1.5px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .glam-hit-zone:hover,
+  .glam-hit-zone:focus-visible,
+  .glam-hit-zone.is-hovered {
+    border-color: var(--gold-glow);
+    box-shadow: 0 0 0 1px rgba(20, 24, 51, 0.45), inset 0 0 12px rgba(244, 203, 111, 0.2);
+    z-index: 60 !important;
+  }
+}
+
+/* Dark Velvet Floating Glass Price Tag (Hover/Focus Only!) */
+.glam-glass-tag {
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 138px;
+  max-width: 184px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(78, 22, 51, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--gold-glow);
+  box-shadow: 0 12px 26px rgba(10, 12, 26, 0.65);
+  pointer-events: none;
+  z-index: 70;
+}
+.glam-glass-tag.flip { left: auto; right: calc(100% + 8px); }
+.glam-tag-brand {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-glow);
+}
+.glam-tag-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.glam-tag-price {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--gold-glow);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Compact Footer Strip INSIDE the Same 3:4 Card */
+.glam-card-footer {
+  padding: 12px 13px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  border-radius: 0 0 7px 7px;
+}
+.glam-footer-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.glam-footer-left { min-width: 0; }
+.glam-look-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.glam-look-total {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gold-glow);
+  font-variant-numeric: tabular-nums;
+}
+.glam-tier-dot { color: var(--text-muted); font-weight: 500; font-size: 11px; }
+.glam-footer-right {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.glam-pieces-btn {
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border-gold);
+  background: var(--bg-surface-deep);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+.glam-pieces-btn:hover,
+.glam-pieces-btn.open {
+  background: var(--bg-velvet-hover);
+  border-color: var(--gold-glow);
+  color: var(--gold-glow);
+}
+.glam-heart-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-deep);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.glam-heart-btn:hover { border-color: var(--jewel-rose); color: var(--jewel-rose); }
+.glam-heart-btn.saved {
+  background: var(--jewel-rose);
+  border-color: var(--jewel-rose);
+  color: #FAF0DB;
+}
+.glam-pieces-popover {
+  position: absolute;
+  right: 0;
+  bottom: 38px;
+  width: 248px;
+  max-height: 280px;
+  overflow-y: auto;
+  background: var(--bg-surface-deep);
+  border: 1px solid var(--gold-glow);
+  border-radius: 6px;
+  box-shadow: 0 18px 36px rgba(10, 12, 26, 0.78);
+  padding: 8px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.glam-pop-head {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-glow);
+  padding: 4px 8px 6px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 2px;
+}
+.glam-pop-row {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 8px;
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--text-primary);
+  font-size: 11.5px;
+  transition: background 0.14s ease;
+}
+.glam-pop-row:hover { background: var(--bg-velvet-hover); }
+.glam-pop-slot {
+  font-weight: 700;
+  color: var(--gold-glow);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.glam-pop-brand {
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.glam-pop-price {
+  font-weight: 700;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== LUXURY DARK BUDGET SLIDER (₹0–₹10,000) ===== */
+.glam-closet-sec { margin-top: 46px; }
+.glam-filter-bar {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 26px rgba(10, 12, 26, 0.45);
+}
+.glam-slider-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.glam-slider-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.glam-slider-val {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--gold-glow);
+  font-variant-numeric: tabular-nums;
+}
+.dual-range-wrap { position: relative; height: 28px; display: flex; align-items: center; }
+.dual-range-track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--bg-surface-deep);
+}
+.dual-range-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--gold-glow);
+  border-radius: 999px;
+  box-shadow: 0 0 10px rgba(244, 203, 111, 0.5);
+}
+.dual-range {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.dual-range::-webkit-slider-thumb {
+  pointer-events: auto;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg-velvet);
+  border: 2.5px solid var(--border-gold);
+  box-shadow: 0 0 0 2px #141833, 0 2px 8px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+.dual-range::-moz-range-thumb {
+  pointer-events: auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg-velvet);
+  border: 2.5px solid var(--border-gold);
+  box-shadow: 0 0 0 2px #141833, 0 2px 8px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+.glam-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.glam-chip {
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-deep);
+  color: var(--text-primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.glam-chip:hover {
+  border-color: var(--border-gold);
+  background: var(--bg-velvet-hover);
+  color: var(--gold-glow);
+}
+.glam-chip.active {
+  background: var(--bg-velvet-hover);
+  border-color: var(--gold-glow);
+  color: var(--gold-glow);
+}
+.glam-sort-sel {
+  margin-left: auto;
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border-gold);
+  background: var(--bg-surface-deep);
+  color: var(--text-primary);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* Catalog Product Cards (Dark Midnight Sapphire!) */
+.look-card {
+  background: var(--bg-surface);
+  border: 1px solid rgba(212, 164, 74, 0.22);
+  border-radius: 8px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.look-card:hover {
+  border-color: var(--gold-glow);
+  box-shadow: 0 8px 28px rgba(244, 203, 111, 0.16);
+  transform: translateY(-2px);
+}
+.look-img-box {
+  background: var(--bg-surface-deep);
+}
+.look-tag {
+  background: rgba(20, 24, 51, 0.88);
+  color: var(--text-primary);
+  border: 1px solid rgba(212, 164, 74, 0.35);
+}
+.look-tag.forecast {
+  background: rgba(42, 154, 145, 0.9);
+  color: #FAF0DB;
+  border-color: #FAF0DB;
+}
+.look-tag.in-drop {
+  background: var(--bg-velvet);
+  color: var(--gold-glow);
+  border: 1px solid var(--gold-glow);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+.direct-badge {
+  background: rgba(20, 24, 51, 0.88);
+  color: var(--gold-glow);
+  border: 1px solid rgba(212, 164, 74, 0.4);
+}
+.wish-btn {
+  background: rgba(20, 24, 51, 0.85);
+  color: var(--text-primary);
+  border: 1px solid rgba(212, 164, 74, 0.35);
+}
+.wish-btn.saved {
+  background: var(--jewel-rose);
+  border-color: var(--jewel-rose);
+  color: #FAF0DB;
+}
+.look-meta {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+.look-title { color: var(--text-primary); }
+.look-brand { color: var(--text-muted); }
+.look-price-row { color: var(--gold-glow); font-variant-numeric: tabular-nums; }
+.rating-chip {
+  background: var(--bg-surface-deep);
+  color: var(--gold-glow);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Deep Royal Plum & Sapphire CATEGORIES ▾ Split Panel */
+.ed-mega-panel {
+  z-index: 1100 !important;
+  background: var(--bg-surface) !important;
+  border-top: 1px solid var(--border-gold) !important;
+  border-bottom: 1px solid var(--border-gold) !important;
+  box-shadow: 0 28px 60px rgba(10, 12, 26, 0.82) !important;
+}
+.ed-mega-inner { background: var(--bg-surface); }
+.ed-left-rail.glam-wine-rail {
+  background: var(--bg-velvet);
+  color: var(--text-primary);
+  border-right: 1px solid rgba(212, 164, 74, 0.35);
+}
+.ed-rail-kicker { color: var(--gold-glow); }
+.ed-rail-item { color: var(--text-primary); background: transparent; }
+.ed-rail-item:hover,
+.ed-rail-item.active {
+  background: var(--bg-velvet-hover);
+  color: var(--gold-glow);
+}
+.ed-rail-item.exclusive {
+  border: 1px solid rgba(244, 203, 111, 0.55);
+  background: rgba(244, 203, 111, 0.08);
+  color: var(--gold-glow);
+}
+.ed-rail-count { color: rgba(216, 195, 156, 0.85); }
+.ed-center-zone { background: var(--bg-surface); }
+.ed-center-title { font-family: var(--font-serif); color: var(--text-primary); }
+.ed-center-all { color: var(--gold-glow); }
+.ed-sub-card {
+  background: var(--bg-surface-deep);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  transition: all 0.14s ease;
+}
+.ed-sub-card:hover {
+  background: var(--bg-velvet-hover);
+  border-color: var(--gold-glow);
+  color: var(--gold-glow);
+}
+.ed-sub-label { color: var(--text-primary); }
+.ed-sub-right { color: var(--gold-glow); }
+.ed-right-spot {
+  background: var(--bg-surface-deep);
+  border-left: 1px solid var(--border-subtle);
+}
+.ed-spot-card {
+  background: var(--bg-surface);
+  border: 1px solid rgba(212, 164, 74, 0.4);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.ed-spot-brand { color: var(--gold-glow); }
+.ed-spot-title { color: var(--text-primary); }
+.ed-spot-cta {
+  background: var(--gold-glow);
+  color: #141833;
+  font-weight: 800;
+  border-radius: 5px;
+  border: 0;
+}
+.ed-spot-cta:hover { background: #FAF0DB; }
+
+/* Dark Mobile Drawer */
+.drawer-backdrop { background: rgba(10, 12, 26, 0.72); }
+.drawer-panel {
+  background: var(--bg-surface-deep);
+  color: var(--text-primary);
+  border-left: 1px solid var(--border-gold);
+}
+.drawer-head {
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-velvet);
+}
+.drawer-head .icon-btn { color: var(--text-primary); }
+.mob-home-pin {
+  background: var(--bg-velvet);
+  color: var(--gold-glow);
+  border: 1px solid var(--border-gold);
+  border-radius: 5px;
+  padding: 10px 14px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.mob-acc-item { border-bottom: 1px solid var(--border-subtle); }
+.mob-acc-head { color: var(--text-primary); }
+.mob-acc-title { color: var(--text-primary); }
+.mob-acc-count { color: var(--text-muted); }
+.mob-sub-pill {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+.mob-sub-pill.all {
+  background: var(--bg-velvet);
+  border-color: var(--gold-glow);
+  color: var(--gold-glow);
+}
+.drawer-nav > button { color: var(--text-primary); }
+
+/* Page Wrap, Back-to-Home Pill, Category Sub-Pills, Brands & Closet */
+.page-wrap { color: var(--text-primary); }
+.back-home-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-surface);
+  color: var(--gold-glow);
+  border: 1px solid var(--border-gold);
+  border-radius: 5px;
+  padding: 7px 14px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.back-home-tab:hover {
+  background: var(--bg-velvet-hover);
+  color: var(--text-primary);
+}
+.breadcrumb, .breadcrumb button { color: var(--text-muted); }
+.breadcrumb button:hover { color: var(--gold-glow); }
+.sub-pill {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+.sub-pill:hover, .sub-pill.active {
+  background: var(--bg-velvet-hover);
+  border-color: var(--gold-glow);
+  color: var(--gold-glow);
+}
+.load-more-btn {
+  background: var(--bg-velvet);
+  color: var(--gold-glow);
+  border: 1px solid var(--border-gold);
+}
+.load-more-btn:hover {
+  background: var(--bg-velvet-hover);
+  color: var(--text-primary);
+}
+.store-card, .empty-box, .filter-bar, .cat-hero, .look-detail-card {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+/* Atelier Strip & Deep Royal Wine Footer */
+.glam-atelier {
+  margin-top: 52px;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 164, 74, 0.45);
+  background: linear-gradient(125deg, #232A52 0%, #4E1633 100%);
+  color: var(--text-primary);
+  padding: 20px 24px;
+  box-shadow: 0 14px 32px rgba(10, 12, 26, 0.5);
+}
+.glam-atelier-inner {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+.glam-atelier-cell { display: flex; flex-direction: column; gap: 2px; }
+.glam-at-num {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--gold-glow);
+}
+.glam-at-name {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.glam-at-role { font-size: 11px; color: var(--text-muted); }
+
+.site-footer.glam-footer {
+  background: var(--bg-velvet);
+  color: var(--text-primary);
+  border-top: 1px solid var(--border-gold);
+}
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-serif);
+  color: var(--gold-glow);
+}
+.footer-note { color: var(--text-muted); }
+.footer-links button { color: var(--text-primary); }
+.footer-links button:hover { color: var(--gold-glow); }
+
+/* Responsive (375px safe, zero overflow!) */
+@media (max-width: 1024px) {
+  .glam-looks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .glam-atelier-inner { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .header-inner { padding: 0 10px; gap: 6px; }
+  .glam-wordmark { font-size: 16px; gap: 5px; min-width: 0; white-space: nowrap; }
+  .header-actions { gap: 2px; flex-shrink: 0; }
+  .header-actions .icon-btn { width: 34px; height: 34px; }
+  .glam-home { padding: 14px 14px 48px; }
+  .glam-hero-inner { padding: 20px 18px; }
+  .glam-looks-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .glam-date-divider { gap: 8px; }
+  .glam-date-heading { font-size: 13.5px; white-space: normal; letter-spacing: 0.06em; }
+  .glam-gold-rule { display: none; }
+  .glam-looks-pill { font-size: 10px; padding: 3px 9px; }
+  .glam-atelier-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ===== MIDNIGHT STARLIGHT DARK OVERRIDES FOR ALL LEGACY FILTER/INPUT/CARD SURFACES ===== */
+.filter-dock,
+.filter-dock.glam-dock {
+  background: rgba(35, 42, 82, 0.96) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(10, 12, 26, 0.55) !important;
+  color: var(--text-primary);
+}
+.filter-dock-inner {
+  background: transparent;
+}
+.filter-pill,
+.band-chip {
+  background: var(--bg-surface-deep) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  font-weight: 600;
+}
+.filter-pill:hover,
+.band-chip:hover {
+  background: var(--bg-velvet-hover) !important;
+  border-color: var(--border-gold) !important;
+  color: var(--gold-glow) !important;
+}
+.filter-pill.active,
+.band-chip.active {
+  background: var(--bg-velvet) !important;
+  border-color: var(--gold-glow) !important;
+  color: var(--gold-glow) !important;
+}
+.sort-select {
+  background: var(--bg-surface-deep) !important;
+  border: 1px solid var(--border-gold) !important;
+  color: var(--text-primary) !important;
+}
+.sort-select option {
+  background: #10132A;
+  color: #FAF0DB;
+}
+.live-count {
+  color: var(--text-muted) !important;
+  font-variant-numeric: tabular-nums;
+}
+.min-max-inputs,
+.min-max-inputs span {
+  color: var(--text-muted) !important;
+}
+.num-inp {
+  background: var(--bg-surface-deep) !important;
+  border: 1px solid var(--border-gold) !important;
+  color: var(--gold-glow) !important;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.dual-track-bg {
+  background: var(--bg-surface-deep) !important;
+  border: 1px solid rgba(212, 164, 74, 0.25);
+}
+.dual-track-fill {
+  background: var(--gold-glow) !important;
+  box-shadow: 0 0 10px rgba(244, 203, 111, 0.45);
+}
+.band-row {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 10px;
+}
+.brand-card,
+.piece-card,
+.detail-stage,
+.audit-table-wrap,
+.mega-qf-chip {
+  background: var(--bg-surface) !important;
+  border-color: var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+}
+.brand-card:hover {
+  border-color: var(--gold-glow) !important;
+  box-shadow: 0 8px 24px rgba(244, 203, 111, 0.16);
+}
+.brand-card-name,
+.piece-name { color: var(--text-primary) !important; }
+.brand-card-meta,
+.piece-pin { color: var(--text-muted) !important; }
+.brand-card-link,
+.piece-price-row,
+.detail-price,
+.detail-kicker { color: var(--gold-glow) !important; }
+.shop-btn {
+  background: var(--gold-glow) !important;
+  color: #141833 !important;
+  font-weight: 800;
+  border: 0;
+}
+.shop-btn:hover { background: #FAF0DB !important; }
+.ed-rail-item.exclusive,
+.ed-rail-item.exclusive .ed-rail-name,
+.ed-rail-item.exclusive .ed-rail-count {
+  color: #F4CB6F !important;
+}
+.ed-rail-item.exclusive {
+  background: rgba(244, 203, 111, 0.12) !important;
+  border: 1px solid rgba(244, 203, 111, 0.55) !important;
+}
+.ed-rail-item.exclusive:hover,
+.ed-rail-item.exclusive.active {
+  background: var(--bg-velvet-hover) !important;
+  border-color: #F4CB6F !important;
+}
+.glam-atelier-strip {
+  margin-top: 52px;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 164, 74, 0.45);
+  background: linear-gradient(125deg, #232A52 0%, #4E1633 100%);
+  color: var(--text-primary);
+  padding: 20px 24px;
+  box-shadow: 0 14px 32px rgba(10, 12, 26, 0.5);
+}
+.glam-atelier-item { display: flex; align-items: baseline; gap: 10px; }
+.glam-atelier-num { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: var(--gold-glow); }
+.glam-atelier-name { font-family: var(--font-serif); font-size: 16px; font-weight: 600; color: var(--text-primary); }
+.glam-atelier-role { font-size: 11px; color: var(--text-muted); }

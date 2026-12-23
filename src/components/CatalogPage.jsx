@@ -26,19 +26,17 @@ export default function CatalogPage({ indexData, allLite, wishlist, onToggleSave
 
   const { catLabel, subLabel } = useMemo(() => {
     let cl = '', sl = '';
-    for (const col of indexData.megaMenu || []) {
-      for (const grp of col.groups || []) {
-        if (grp.slug === cat || grp.category.toLowerCase() === cat.toLowerCase()) cl = grp.category;
-        for (const sc of grp.subcategories || []) {
-          if (sc.slug === sub || sc.label.toLowerCase() === sub.toLowerCase()) {
-            cl = cl || grp.category;
-            sl = sc.label;
-          }
+    for (const c of indexData.categories || []) {
+      if (c.slug === cat || c.label.toLowerCase() === cat.toLowerCase()) cl = c.label;
+      for (const sc of c.subcategories || []) {
+        if (sc.slug === sub || sc.label.toLowerCase() === sub.toLowerCase()) {
+          cl = cl || c.label;
+          sl = sc.label;
         }
       }
     }
     return { catLabel: cl || cat, subLabel: sl || sub };
-  }, [indexData.megaMenu, cat, sub]);
+  }, [indexData.categories, cat, sub]);
 
   const activeBand = bands.find((b) => b.id === budget);
 

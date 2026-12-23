@@ -3,15 +3,18 @@ import React from 'react';
 export default function StoresDirectory({ data, onNav }) {
   return (
     <div className="page-wrap">
-      <div className="breadcrumb">
-        <button onClick={() => onNav('/')}>Shop</button>
-        <span>/</span>
-        <span>Featured Brands</span>
+      <div className="back-home-row">
+        <button type="button" className="back-home-tab" onClick={() => onNav('/')}>← Back to Home</button>
+        <div className="breadcrumb" style={{ marginBottom: 0 }}>
+          <button type="button" onClick={() => onNav('/')}>Home</button>
+          <span>/</span>
+          <span>Featured Brands</span>
+        </div>
       </div>
       <div className="section-head" style={{ marginBottom: 24 }}>
         <div>
           <h1 className="section-title">Featured Brands</h1>
-          <p className="section-sub">Explore live edits linked directly to each brand’s official store.</p>
+          <p className="section-sub">Explore live edits linked directly to each brand&rsquo;s official store.</p>
         </div>
       </div>
       <div className="brand-grid">

@@ -18,8 +18,8 @@ const QUICK_CHIPS = [
 const ATELIER_TEAM = [
   { num: '01', name: 'Scout', role: '30-day trend radar' },
   { num: '02', name: 'Picker', role: 'High-low brand mixing' },
-  { num: '03', name: 'Maker', role: 'Full-body editorial styling' },
-  { num: '04', name: 'Checker', role: 'Live INR & modesty audit' },
+  { num: '03', name: 'Maker', role: 'Editorial outfit styling' },
+  { num: '04', name: 'Checker', role: 'Live INR & trend audit' },
   { num: '05', name: 'Poster', role: 'Daily 8 AM closet drop' },
 ];
 
@@ -31,35 +31,35 @@ export default function StorefrontHome({
   wishlist,
   onToggleSave,
   onOpenLook,
-  onNav,
 }) {
   const [minPrice, setMinPrice] = useState(ABS_MIN);
   const [maxPrice, setMaxPrice] = useState(ABS_MAX);
   const [stageFilter, setStageFilter] = useState('ALL');
-  const [selectedDate, setSelectedDate] = useState('ALL');
   const [sortBy, setSortBy] = useState('featured');
   const [visibleCount, setVisibleCount] = useState(CHUNK);
-  const dropRef = useRef(null);
   const sentinelRef = useRef(null);
 
   const defMin = useDeferredValue(minPrice);
   const defMax = useDeferredValue(maxPrice);
 
   const pool = allLite && allLite.length > 0 ? allLite : (indexData.featuredLooks || []);
-  const dateGroups = useMemo(() => {
-    if (Array.isArray(dailyDrops?.drops_by_date) && dailyDrops.drops_by_date.length > 0) {
-      return dailyDrops.drops_by_date;
+
+  // STRICTLY today's newest date group ONLY (max 5 outfits — ZERO past drops on Home `/`)!
+  const todayGroup = useMemo(() => {
+    const groups = Array.isArray(dailyDrops?.drops_by_date) && dailyDrops.drops_by_date.length > 0
+      ? [...dailyDrops.drops_by_date].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
+      : [];
+    if (groups.length > 0) {
+      const latest = groups[0];
+      const latestFive = (latest.outfits || []).slice(0, 5);
+      return { ...latest, outfit_count: latestFive.length, outfits: latestFive };
     }
     if (Array.isArray(dailyDrops?.outfits) && dailyDrops.outfits.length > 0) {
-      return [{ date: dailyDrops.date || '2026-12-23', label: 'WEDNESDAY · 23 DECEMBER 2026', short_label: '23 Dec', outfit_count: dailyDrops.outfits.length, outfits: dailyDrops.outfits }];
+      const five = dailyDrops.outfits.slice(0, 5);
+      return { date: dailyDrops.date || '', label: dailyDrops.date || '', outfit_count: five.length, outfits: five };
     }
-    return [];
+    return null;
   }, [dailyDrops]);
-
-  const shownGroups = useMemo(() => {
-    if (selectedDate === 'ALL') return dateGroups;
-    return dateGroups.filter((g) => g.date === selectedDate);
-  }, [dateGroups, selectedDate]);
 
   useEffect(() => { setVisibleCount(CHUNK); }, [defMin, defMax, stageFilter, sortBy, searchQuery]);
 
@@ -101,94 +101,56 @@ export default function StorefrontHome({
 
   return (
     <div className="glam-home">
-      {/* Compact Glam Closet Hero */}
+      {/* Dreamy Starlit Velvet Hero (clean — zero CTA button, zero "New Looks" pill!) */}
       <section className="glam-hero">
+        <div className="velvet-stars" aria-hidden="true">
+          <span className="v-star s1">✦</span>
+          <span className="v-star s2">✦</span>
+          <span className="v-star s3">✧</span>
+          <span className="v-star s4">✦</span>
+          <span className="v-star s5">✧</span>
+          <span className="v-star s6">✦</span>
+        </div>
         <div className="glam-hero-inner">
           <div>
-            <span className="glam-hero-eyebrow">MIDNIGHT STARLIGHT · DAILY EDIT</span>
+            <span className="glam-hero-eyebrow">STARLIT VELVET · DAILY EDIT</span>
             <h1 className="glam-hero-title">
-              Today&rsquo;s Five. <em>Styled Sharp.</em>
+              Today&rsquo;s Five. <em>Styled Dreamy.</em>
             </h1>
             <div className="glam-hero-stats">
-              <span className="glam-stat-pill">{dailyDrops?.total_outfits || 5} New Looks</span>
               <span className="glam-stat-pill">High-Low INR</span>
               <span className="glam-stat-pill">{pool.length.toLocaleString('en-IN')} Synced Pieces</span>
             </div>
           </div>
-          <button
-            type="button"
-            className="glam-cta-btn"
-            onClick={() => dropRef.current?.scrollIntoView({ behavior: 'smooth' })}
-          >
-            Shop Today&rsquo;s Drop →
-          </button>
         </div>
       </section>
 
-      {/* Date-Grouped Today's Drop */}
-      {dateGroups.length > 0 && (
-        <section className="store-section glam-drop-section" ref={dropRef}>
-          <div className="glam-drop-toolbar">
-            <div className="glam-date-bar" role="tablist" aria-label="Filter drops by date">
-              <button
-                type="button"
-                className={`glam-date-chip ${selectedDate === 'ALL' ? 'active' : ''}`}
-                onClick={() => setSelectedDate('ALL')}
-              >
-                All Dates
-              </button>
-              {dateGroups[0] && (
-                <button
-                  type="button"
-                  className={`glam-date-chip ${selectedDate === dateGroups[0].date ? 'active' : ''}`}
-                  onClick={() => setSelectedDate(dateGroups[0].date)}
-                >
-                  Today
-                </button>
-              )}
-              {dateGroups.map((g) => (
-                <button
-                  key={g.date}
-                  type="button"
-                  className={`glam-date-chip ${selectedDate === g.date ? 'active' : ''}`}
-                  onClick={() => setSelectedDate(g.date)}
-                >
-                  {g.short_label || g.date}
-                </button>
-              ))}
-            </div>
-            {onNav && (
-              <button type="button" className="glam-outline-btn" onClick={() => onNav('/category/todays-drop')}>
-                Full Drop Archive →
-              </button>
-            )}
-          </div>
-
+      {/* STRICTLY Today's Latest 5 Outfits ONLY (no date tabs, no archive button, no past days on /) */}
+      {todayGroup && todayGroup.outfits.length > 0 && (
+        <section className="store-section glam-drop-section">
           <p className="glam-tap-cue">Tap directly on any garment to shop it.</p>
 
-          {shownGroups.map((group) => (
-            <div key={group.date} className="glam-date-group">
-              <div className="glam-date-divider">
-                <h2 className="glam-date-heading">{group.label || group.date}</h2>
-                <span className="glam-gold-rule" aria-hidden="true" />
-                <span className="glam-looks-pill">{group.outfit_count} Curated Looks</span>
-              </div>
-              <div className="glam-looks-grid">
-                {(group.outfits || []).map((outfit) => (
-                  <ShopTheLookCard
-                    key={outfit.id}
-                    outfit={outfit}
-                    saved={(wishlist.outfits || []).includes(outfit.id)}
-                    onToggleSave={onToggleSave}
-                  />
-                ))}
-              </div>
+          <div className="glam-date-group">
+            <div className="glam-date-divider">
+              <h2 className="glam-date-heading">{todayGroup.label || todayGroup.date}</h2>
+              <span className="glam-gold-rule" aria-hidden="true" />
+              <span className="glam-looks-pill">{todayGroup.outfit_count} Curated Looks</span>
             </div>
-          ))}
+            <div className="glam-looks-grid">
+              {todayGroup.outfits.map((outfit) => (
+                <ShopTheLookCard
+                  key={outfit.id}
+                  outfit={outfit}
+                  saved={(wishlist.outfits || []).includes(outfit.id)}
+                  onToggleSave={onToggleSave}
+                />
+              ))}
+            </div>
+          </div>
         </section>
       )}
 
-      {/* Glossy ₹0–₹10,000 Budget Slider & Filter Dock */}
+      {/* Starlit Rose-Quartz ₹0–₹10,000 Budget Slider & Filter Dock */}
       <div className="filter-dock glam-dock">
         <div className="filter-dock-inner">
           <div className="pill-row">
@@ -274,7 +236,7 @@ export default function StorefrontHome({
         )}
       </section>
 
-      {/* Deep Wine Atelier Strip (01–05) */}
+      {/* Starlit Velvet Atelier Strip (01–05) */}
       <section className="glam-atelier-strip" aria-label="Curator Atelier">
         <div className="glam-atelier-inner">
           {ATELIER_TEAM.map((t) => (

@@ -196,7 +196,7 @@ function AppShell() {
   return (
     <div className="app-shell">
       <div className="glam-velvet-bar" role="note">
-        DAILY 5-LOOK DROPS &nbsp;✦&nbsp; PINTEREST-WORTHY GEN Z CURATION &nbsp;✦&nbsp; TAP ANY GARMENT TO SHOP
+        DAILY 5-LOOK DROPS &nbsp;✧&nbsp; PINTEREST-WORTHY GEN Z CURATION &nbsp;✧&nbsp; TAP ANY GARMENT TO SHOP
       </div>
 
       <header className="site-header glam-header" ref={menuRef} onMouseLeave={scheduleClose} onMouseEnter={cancelClose}>

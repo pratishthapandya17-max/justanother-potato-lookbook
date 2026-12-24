@@ -17,6 +17,9 @@ concurrency:
 jobs:
   auto-drop-and-deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: Asia/Kolkata
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -26,15 +29,15 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Run secret-free sharded daily auto-drop (locked to 5 exclusive outfits/day)
+      - name: Run fast ₹0-free daily auto-drop (5 cross-store IST outfits + rotating link check)
         env:
           DAILY_DROP_COUNT: '5'
-        run: python automation/auto_drop.py
+        run: python -u automation/auto_drop.py
 
-      - name: Optional AI virtual model rendering (if GEMINI_API_KEY secret is set)
+      - name: Optional AI virtual model rendering (gracefully skipped when GEMINI_API_KEY unset)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python automation/generate_models_api.py
+        run: python -u automation/generate_models_api.py
 
       - name: Commit updated sharded data if changed
         run: |
@@ -42,7 +45,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add public/data/ public/drops/
-            git commit -m "chore: daily sharded auto-drop catalog refresh"
+            git commit -m "chore: daily IST auto-drop catalog refresh"
             git push
           else
             echo "No catalog changes to commit."

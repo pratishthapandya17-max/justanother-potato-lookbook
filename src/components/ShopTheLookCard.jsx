@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { assetUrl } from '../utils/assetUrl.js';
+import { assetUrl, cdnSized } from '../utils/assetUrl.js';
 
 function inr(n) {
   return `₹${Number(n || 0).toLocaleString('en-IN')}`;
@@ -16,9 +16,11 @@ function prettySlot(slot) {
 }
 
 /**
- * Glam Closet 3:4 Straight Wardrobe Mirror Card (0deg, zero visible pin badges!).
- * At rest the full-body AI model photo is 100% clean & unobstructed.
- * Invisible calibrated bounding-box <a> zones open each exact live ?variant=<id> store page directly.
+ * Midnight Royal 3:4 Straight Wardrobe Mirror Card (0deg, zero visible pin badges!).
+ * Supports BOTH:
+ *   - `render_type === 'ai_model'`        -> full-body virtual model portrait + calibrated invisible bounding boxes
+ *   - `render_type === 'curated_lookbook'` -> ₹0 free unified editorial bento grid of real HTTPS product photos
+ *                                             inside ONE Midnight Royal frame + #D4A44A hairline dividers
  */
 export default function ShopTheLookCard({ outfit, saved, onToggleSave }) {
   const [hoveredIdx, setHoveredIdx] = useState(null);
@@ -27,6 +29,7 @@ export default function ShopTheLookCard({ outfit, saved, onToggleSave }) {
 
   const pieces = outfit.pieces || [];
   const hotspots = outfit.hotspots || [];
+  const isLookbook = outfit.render_type === 'curated_lookbook';
 
   useEffect(() => {
     if (!piecesOpen) return;
@@ -45,15 +48,30 @@ export default function ShopTheLookCard({ outfit, saved, onToggleSave }) {
   }, [piecesOpen]);
 
   return (
-    <article className="glam-look-card" data-outfit-id={outfit.id}>
+    <article className={`glam-look-card ${isLookbook ? 'is-lookbook' : ''}`} data-outfit-id={outfit.id} data-render-type={outfit.render_type || 'ai_model'}>
       <div className="glam-mirror-frame">
-        <img
-          src={assetUrl(outfit.image)}
-          alt={outfit.title}
-          className="glam-model-img"
-          loading="eager"
-          decoding="async"
-        />
+        {isLookbook ? (
+          <div className={`glam-bento count-${Math.min(Math.max(pieces.length, 4), 6)}`} aria-label={outfit.title}>
+            {pieces.slice(0, 6).map((p, idx) => (
+              <div key={`${p.id || idx}-bg`} className={`glam-bento-cell cell-${idx}`}>
+                <img
+                  src={cdnSized(p.image, idx === 0 ? 720 : 480)}
+                  alt={`${p.brand} ${p.short_title || p.title}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <img
+            src={assetUrl(outfit.image)}
+            alt={outfit.title}
+            className="glam-model-img"
+            loading="eager"
+            decoding="async"
+          />
+        )}
         <span className="glam-sheen" aria-hidden="true" />
 
         {/* Invisible Direct-Tap Bounding-Box Garment Zones (ZERO visible dots/numbers at rest!) */}

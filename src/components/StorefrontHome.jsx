@@ -1,6 +1,7 @@
 import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import LookCard from './LookCard.jsx';
 import ShopTheLookCard from './ShopTheLookCard.jsx';
+import MobileCategoryGrid from './MobileCategoryGrid.jsx';
 
 const CHUNK = 48;
 const ABS_MIN = 0;
@@ -127,6 +128,9 @@ export default function StorefrontHome({
           </div>
         </div>
       </section>
+
+      {/* Mobile-Only 4x2 Category Icon Grid (display:none on desktop >= 769px) */}
+      <MobileCategoryGrid indexData={indexData} />
 
       {/* STRICTLY Today's Latest 5 Outfits ONLY (no date tabs, no archive button, no past days on /) */}
       {todayGroup && todayGroup.outfits.length > 0 && (

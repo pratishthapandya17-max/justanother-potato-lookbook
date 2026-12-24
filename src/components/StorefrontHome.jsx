@@ -113,10 +113,13 @@ export default function StorefrontHome({
         </div>
         <div className="glam-hero-inner">
           <div>
-            <span className="glam-hero-eyebrow">STARLIT VELVET · DAILY EDIT</span>
+            <span className="glam-hero-eyebrow">STOP SCROLLING · START WEARING</span>
             <h1 className="glam-hero-title">
-              Today&rsquo;s Five. <em>Styled Dreamy.</em>
+              Your Dream Closet. <em>Styled Every Morning.</em>
             </h1>
+            <p className="glam-hero-sub">
+              Five full outfits styled across 50+ stores every single day&mdash;because scrolling ten shopping apps is so last season.
+            </p>
             <div className="glam-hero-stats">
               <span className="glam-stat-pill">High-Low INR</span>
               <span className="glam-stat-pill">{pool.length.toLocaleString('en-IN')} Synced Pieces</span>

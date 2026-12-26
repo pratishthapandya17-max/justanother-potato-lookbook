@@ -16,17 +16,19 @@ export function assetUrl(path) {
 }
 
 /**
- * Append build-time cache-busting query string (?v=__BUILD_ID__) for mobile-live JSON freshness.
+ * Append build-time cache-busting query string (?v=__BUILD_ID__&t=<minute>) so desktop Chrome
+ * and mobile browsers NEVER serve stale cached daily_drops.json or catalog shards.
  */
 export function dataUrl(path) {
   const baseResolved = assetUrl(path);
   if (!baseResolved) return '';
   const sep = baseResolved.includes('?') ? '&' : '?';
-  return `${baseResolved}${sep}v=${encodeURIComponent(BUILD_STAMP)}`;
+  const minBucket = Math.floor(Date.now() / 60000);
+  return `${baseResolved}${sep}v=${encodeURIComponent(BUILD_STAMP)}&t=${minBucket}`;
 }
 
 /**
- * Always fetch fresh JSON bypassing browser/CDN mobile caches.
+ * Always fetch fresh JSON bypassing browser/CDN desktop & mobile caches.
  */
 export function fetchFreshJson(path) {
   return fetch(dataUrl(path), { cache: 'no-store' });

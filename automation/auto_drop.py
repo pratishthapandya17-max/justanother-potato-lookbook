@@ -1,16 +1,20 @@
-"""Fast, ₹0-Free, Unattended Daily Auto-Drop (`frontend/automation/auto_drop.py`).
+"""Queue-First, ZERO-GRID-COLLAGE Daily Auto-Drop (`frontend/automation/auto_drop.py`).
 
-Fixes Run #3's 10m 4s timeout & removes paid GEMINI_API_KEY requirement:
-  - Timezone: strictly Asia/Kolkata (IST) for all YYYY-MM-DD release dates.
-  - Polite & FAST HTTP: timeout=6s, max 1 retry ONLY on transient 429/5xx, instant skip on 403/WAF/CAPTCHA.
-  - Smart rotating link check: verifies latest 7 days of daily_drops.json pieces + 50 rotating catalog items/day
-    (never serially hammers all 4,481 URLs in one run!).
-  - Fast category top-up: up to 12 fresh trending INR items/day from Tier-1 open Shopify stores (~1.5-3 min max).
-  - Default ₹0 Free Mode: whenever today's IST date has < 5 outfits, curates 5 brand-new high-low cross-store
-    `render_type: "curated_lookbook"` outfits using real verified HTTPS product photos + calibrated invisible
-    bounding-box hit zones inside ONE unified 3:4 Midnight Royal editorial frame (zero fake `ai_model` labels!).
-  - Preserves all existing true `ai_model` renders untouched inside their own date groups (30-day rolling window).
-  - Auto-syncs every drop piece into its ONE exact category shard + all_lite.json (zero duplicates).
+HARD PERMANENT RULE:
+  - `curated_lookbook` product-grid collages are PERMANENTLY BANNED!
+  - Every daily outfit published to `/` or `Today's Drop` MUST be a true `render_type: "ai_model"` portrait.
+
+Daily 8:00 AM IST Execution Priority:
+  1. RELEASE QUEUE FIRST (`frontend/automation/queue/<TODAY_IST>.json` + `public/drops/queue/<TODAY_IST>/`):
+     If today's pre-rendered AI-model batch exists, move portraits into `public/drops/<TODAY_IST>/`,
+     live-verify each piece's INR URL & price (strict timeout=6s, max 1 retry), prepend `<TODAY_IST>`
+     at index 0 of `daily_drops.json`, and auto-sync all pieces into the 7 category shards + all_lite.json!
+  2. ELSE, ONLY IF a billing-enabled GEMINI_API_KEY secret is present and returns HTTP 200:
+     Handled by `generate_models_api.py` (never fakes `ai_model`!).
+  3. ELSE (queue empty AND no paid key):
+     Do NOT generate a grid collage and do NOT overwrite today's homepage!
+     Emit a clear `::warning::` annotation in GitHub Actions so the curator knows to queue next week's batch.
+  4. Always warn `::warning::` whenever <= 2 upcoming days remain in `frontend/automation/queue/`.
 """
 from __future__ import annotations
 
@@ -39,6 +43,8 @@ except Exception:
 HERE = Path(__file__).resolve().parent
 DATA_DIR = HERE.parent / "public" / "data"
 CAT_DIR = DATA_DIR / "catalog"
+QUEUE_META_DIR = HERE / "queue"
+QUEUE_IMG_DIR = HERE.parent / "public" / "drops" / "queue"
 SOURCES_FILE = HERE / "sources.json"
 BLOCKED_FILE = HERE / "blocked_ids.json"
 TREND_COOLDOWN_FILE = HERE / "trend_cooldown_ids.json"
@@ -49,7 +55,6 @@ DROPS_FILE = DATA_DIR / "daily_drops.json"
 DROPS_DIR = HERE.parent / "public" / "drops"
 
 DAILY_DROP_COUNT = 5
-MAX_SAREES_PER_WEEK = 1
 ROTATING_VERIFY_COUNT = 50
 DAILY_MAX_ADD = 12
 TARGET_PER_SUB = 1600
@@ -58,9 +63,8 @@ HTTP_TIMEOUT = 6
 MAX_WORKERS = 6
 
 CTX = ssl.create_default_context()
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; LookbookCuratorBot/7.0)", "Accept": "application/json"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; LookbookCuratorBot/8.0)", "Accept": "application/json"}
 
-# Known WAF/bot-blocked domains — skip immediately in cloud runners instead of stalling
 WAF_SKIP_DOMAINS = {
     "ajio.com", "nykaafashion.com", "meesho.com", "shopsy.in", "myntra.com",
     "amazon.in", "flipkart.com", "tatacliq.com", "savana.com", "newme.asia", "urbanic.com",
@@ -84,7 +88,7 @@ BLOCK_RE = re.compile(
 SKINNY_DATED_RE = re.compile(
     r"\b(skinny(?:\s*[- ]\s*fit)?|super\s*skinny|ultra\s*skinny|spray[\s-]?on(?:\s+jeans?)?|"
     r"slim[\s-]?fit\s+jeans?|jeggings?|treggings?|capris?|3/4\s+jeans?|pedal\s+pushers?|"
-    r"cold[\s-]?shoulder|high[\s-]?low\s+hem|mullet\s+dress|sharkbite\s+hem|batwing|"
+    r"cold[\s-]?shoulder|high[\s-]?low\s+hem|mullet\s+dress|sharkbite\s+hem|batwing|peplum|"
     r"waterfall\s+cardigan|infinity\s+scarf|chevron\s+print|aztec\s+print|owl\s+print|"
     r"mustache\s+print|tattoo\s+choker|hidden\s+wedge\s+sneaker|gladiator\s+knee\s+sandal|"
     r"skater\s+dress|saree\s+blouse|blouse\s+piece|petticoat)\b",
@@ -104,17 +108,12 @@ AMBIG_RE = re.compile(
 )
 WOMEN_PROOF_RE = re.compile(
     r"\b(women|women's|womens|woman|ladies|female|for\s+her|kurti|anarkali|sharara|gharara|lehenga|saree|sari|palazzo|"
-    r"dress|midi|maxi|gown|skirt|skort|crop\s+top|corset|bustier|peplum|mary\s+jane|ballerina|stiletto|wedge|"
+    r"dress|midi|maxi|gown|skirt|skort|crop\s+top|corset|bustier|mary\s+jane|ballerina|stiletto|wedge|"
     r"jhumka|chandbali|potli|clutch|dupatta|scrunchie|claw\s+clip|barrette|payal|anklet|jutti|heels|mule|"
     r"handbag|hobo|baguette|sling\s+bag|shoulder\s+bag|tote\s+bag)\b",
     re.I,
 )
 BAD_COL_RE = re.compile(r"\b(men|mens|men-s|male|boys|boy|kids|kid|unisex|groom|dulha)\b", re.I)
-SLOT_SHORT = {
-    "dress": "Dress", "kurta-set": "Kurta Set", "co-ord": "Co-ord", "saree": "Saree",
-    "top": "Top", "bottom": "Bottom", "footwear": "Shoes", "handbag": "Bag",
-    "jewellery": "Jewellery", "watch": "Watch", "belt": "Belt", "scarf": "Scarf",
-}
 
 T0 = time.monotonic()
 
@@ -141,7 +140,6 @@ def dom_of(u: str) -> str:
 
 
 def http_json(url: str, timeout: int = HTTP_TIMEOUT) -> tuple[int, dict | None]:
-    """Fast polite GET with strict timeout, max 1 retry on 429/5xx, instant skip on 403/404/WAF."""
     d = dom_of(url)
     if d in WAF_SKIP_DOMAINS:
         return 403, None
@@ -175,6 +173,25 @@ def verify_store_inr(base: str, cache: dict[str, bool]) -> bool:
     ok = (st == 200 and isinstance(data, dict) and str(data.get("currency") or "").strip().upper() == "INR")
     cache[base] = ok
     return ok
+
+
+def check_live_variant(url: str) -> tuple[bool, int | None, str | None, str]:
+    if not url or "/products/" not in url or not url.startswith("https://"):
+        return True, None, None, "skip_non_shopify"
+    if dom_of(url) in WAF_SKIP_DOMAINS:
+        return True, None, None, "skip_waf"
+    st, vjs = http_json(f"{base_url(url)}.js", timeout=HTTP_TIMEOUT)
+    if st in (404, 410):
+        return False, None, None, f"dead_{st}"
+    if st != 200 or not isinstance(vjs, dict):
+        return True, None, None, f"skip_{st}"
+    lv = next((v for v in (vjs.get("variants") or []) if v.get("available") and v.get("price") and not YOUTH_RE.search(str(v.get("title") or ""))), None)
+    if not lv:
+        return False, None, None, "sold_out"
+    lp = int(round(float(lv["price"]) / 100.0))
+    if lp <= 0 or lp > MAX_PRICE:
+        return False, lp, None, "price_oob"
+    return True, lp, str(lv.get("id") or ""), "ok"
 
 
 def classify_7(title: str, ptype: str) -> tuple[str, str] | None:
@@ -228,222 +245,10 @@ def classify_7(title: str, ptype: str) -> tuple[str, str] | None:
     return None
 
 
-def check_live_variant(url: str) -> tuple[bool, int | None, str | None, str]:
-    """Returns (is_ok, live_price_or_None, variant_id_or_None, status_tag)."""
-    if not url or "/products/" not in url or not url.startswith("https://"):
-        return True, None, None, "skip_non_shopify"
-    d = dom_of(url)
-    if d in WAF_SKIP_DOMAINS:
-        return True, None, None, "skip_waf"
-    bu = base_url(url)
-    st, vjs = http_json(f"{bu}.js", timeout=HTTP_TIMEOUT)
-    if st in (404, 410):
-        return False, None, None, f"dead_{st}"
-    if st != 200 or not isinstance(vjs, dict):
-        return True, None, None, f"skip_{st}"
-    lv = next((v for v in (vjs.get("variants") or []) if v.get("available") and v.get("price") and not YOUTH_RE.search(str(v.get("title") or ""))), None)
-    if not lv:
-        return False, None, None, "sold_out"
-    lp = int(round(float(lv["price"]) / 100.0))
-    if lp <= 0 or lp > MAX_PRICE:
-        return False, lp, None, "price_oob"
-    return True, lp, str(lv.get("id") or ""), "ok"
-
-
-def bento_hotspots(count: int) -> list[dict[str, Any]]:
-    """Calibrated invisible bounding-box zones matching ShopTheLookCard's curated_lookbook 3:4 bento layout."""
-    if count >= 6:
-        # Hero piece left (56% x 100%), right column split into 5 clean stacked/grid zones
-        boxes = [
-            (0, 0, 56, 100, 12),
-            (56, 0, 44, 34, 18),
-            (56, 34, 22, 33, 22),
-            (78, 34, 22, 33, 24),
-            (56, 67, 22, 33, 26),
-            (78, 67, 22, 33, 28),
-        ]
-    elif count == 5:
-        # Hero piece left (56% x 100%), right 2x2 grid
-        boxes = [
-            (0, 0, 56, 100, 12),
-            (56, 0, 44, 50, 18),  # wait -> 5 pieces: 1 hero + 4 right 2x2 = 5! Let's use 56x100 + 2x2 cleanly:
-        ]
-        boxes = [
-            (0, 0, 56, 100, 12),
-            (56, 0, 22, 50, 20),
-            (78, 0, 22, 50, 22),
-            (56, 50, 22, 50, 24),
-            (78, 50, 22, 50, 26),
-        ]
-    else:
-        # 4-piece clean 2x2 bento
-        boxes = [
-            (0, 0, 50, 50, 12),
-            (50, 0, 50, 50, 14),
-            (0, 50, 50, 50, 16),
-            (50, 50, 50, 50, 18),
-        ]
-    return [
-        {"x_pct": b[0], "y_pct": b[1], "w_pct": b[2], "h_pct": b[3], "z": b[4], "piece_index": i}
-        for i, b in enumerate(boxes[:count])
-    ]
-
-
-def curate_free_lookbook_day(
-    target_date: str,
-    shards: dict[str, list[dict[str, Any]]],
-    used_drop_urls: set[str],
-    weekly_sarees_used: int,
-    rng: random.Random,
-) -> dict[str, Any]:
-    """Curate 5 brand-new high-low cross-store `curated_lookbook` outfits using real verified HTTPS photos (₹0 free!)."""
-    dt = datetime.strptime(target_date, "%Y-%m-%d")
-    day_label = dt.strftime("%A · %d %B %Y").upper()
-    short_label = dt.strftime("%d %b")
-
-    ww = shards.get("western-wear", [])
-    iw = shards.get("indian-wear", [])
-    fw = shards.get("footwear", [])
-    hb = shards.get("handbags", [])
-    jw = shards.get("jewellery", [])
-    bm = shards.get("belts-scarves-more", [])
-    wt = shards.get("watches-wearables", [])
-
-    def pick_piece(pool: list[dict], used_doms: set[str], slot: str, min_p: int, max_p: int, subcats: set[str] | None = None, no_saree: bool = True) -> dict | None:
-        cands = []
-        for it in pool:
-            if not it.get("items") or not it.get("img", "").startswith("https://"):
-                continue
-            p = int(it.get("p") or 0)
-            if p < min_p or p > max_p:
-                continue
-            if subcats and it.get("sc") not in subcats:
-                continue
-            t = str(it.get("t") or "")
-            if SKINNY_DATED_RE.search(t) or BLOCK_RE.search(t):
-                continue
-            if no_saree and re.search(r"\b(saree|sari)\b", t, re.I):
-                continue
-            u = str(it["items"][0].get("url") or "")
-            bu = base_url(u)
-            d = dom_of(u)
-            if not u or bu in used_drop_urls or d in used_doms:
-                continue
-            cands.append(it)
-        if not cands:
-            return None
-        # Prioritize ₹350–₹1,000 finds first while keeping variety
-        rng.shuffle(cands)
-        cands.sort(key=lambda x: (0 if 350 <= int(x.get("p") or 0) <= 1000 else 1))
-        chosen = cands[0]
-        it0 = chosen["items"][0]
-        u = str(it0["url"])
-        used_drop_urls.add(base_url(u))
-        used_doms.add(dom_of(u))
-        title = str(chosen["t"])
-        return {
-            "id": chosen["slug"],
-            "title": title,
-            "short_title": title[:44].rsplit(" ", 1)[0] + ("…" if len(title) > 44 else ""),
-            "brand": (chosen.get("b") or [""])[0],
-            "domain": dom_of(u),
-            "category": chosen["c"],
-            "subcategory": chosen["sc"],
-            "price": int(chosen["p"]),
-            "variant": str(it0.get("variant") or "Standard"),
-            "url": u,
-            "image": cdn_width(str(chosen["img"]), 800),
-            "slot": slot,
-            "drop_date": target_date,
-        }
-
-    blueprints = [
-        ("Evening Satin & Mini Bag Edit", "High-Low Edit", False, [
-            (ww, "dress", 700, 4500, {"trending-dresses"}),
-            (fw, "footwear", 700, 3800, {"ankle-knee-boots", "kitten-block-strappy-heels"}),
-            (hb, "handbag", 500, 3000, {"mini-bags-evening-clutches"}),
-            (jw, "jewellery", 250, 1500, {"sculptural-earrings-jhumkas", "layered-chains-chokers"}),
-            (wt, "watch", 600, 3500, None),
-        ]),
-        ("Corset Top & Wide Denim Edit", "Budget Chic", False, [
-            (ww, "top", 350, 1400, {"statement-tops-corsets"}),
-            (ww, "bottom", 600, 2600, {"wide-leg-baggy-denim"}),
-            (fw, "footwear", 500, 2500, {"ballet-flats-mary-janes", "platform-sandals-mules"}),
-            (hb, "handbag", 400, 1800, {"shoulder-slouchy-totes", "crossbody-sling-bags"}),
-            (bm, "belt", 250, 1200, {"waist-chains-statement-belts", "silk-scarves-bandanas"}),
-        ]),
-        ("Tailored Layer & Trousers Edit", "High-Low Edit", False, [
-            (ww, "top", 700, 4200, {"blazers-tailored-vests", "bombers-trenches-shrugs"}),
-            (ww, "bottom", 500, 2400, {"tailored-trousers-cargos"}),
-            (fw, "footwear", 600, 3000, {"ballet-flats-mary-janes", "kitten-block-strappy-heels"}),
-            (hb, "handbag", 600, 3500, {"shoulder-slouchy-totes"}),
-            (jw, "jewellery", 250, 1600, {"anti-tarnish-925-silver", "stackable-rings-cuffs"}),
-        ]),
-        ("Baby Tee & Skirt Street Edit", "Budget Chic", False, [
-            (ww, "top", 300, 1200, {"baby-tees-sculpted-basics"}),
-            (ww, "bottom", 400, 1800, {"mini-midi-scarf-skirts"}),
-            (fw, "footwear", 500, 2800, {"retro-chunky-sneakers", "ballet-flats-mary-janes"}),
-            (hb, "handbag", 400, 1800, {"crossbody-sling-bags"}),
-            (bm, "scarf", 250, 1200, {"silk-scarves-bandanas", "claw-clips-hair-bows-caps"}),
-        ]),
-        ("Modern Festive Co-ord Soirée", "Budget Chic", False, [
-            (iw, "kurta-set", 700, 3600, {"contemporary-kurta-sets", "festive-co-ords-shararas", "indo-western-cape-sets"}),
-            (fw, "footwear", 500, 2400, {"ballet-flats-mary-janes", "kitten-block-strappy-heels", "platform-sandals-mules"}),
-            (hb, "handbag", 400, 2000, {"mini-bags-evening-clutches"}),
-            (jw, "jewellery", 250, 1600, {"sculptural-earrings-jhumkas", "modern-bridal-festive-sets"}),
-            (wt, "watch", 600, 3200, None),
-        ]),
-    ]
-
-    outfits = []
-    for idx, (title, tier, is_saree, slots) in enumerate(blueprints, start=1):
-        used_doms: set[str] = set()
-        pieces = []
-        for pool, slot, lo, hi, scs in slots:
-            p = pick_piece(pool, used_doms, slot, lo, hi, scs, no_saree=True)
-            if not p:
-                p = pick_piece(pool, used_doms, slot, 200, MAX_PRICE, None, no_saree=(weekly_sarees_used >= MAX_SAREES_PER_WEEK))
-            if p:
-                pieces.append(p)
-        if len(pieces) < 4:
-            continue
-        hs = bento_hotspots(len(pieces))
-        for i, h in enumerate(hs):
-            h["slot"] = pieces[i]["slot"]
-        outfits.append({
-            "id": f"{target_date}-edit-{idx:02d}",
-            "date": target_date,
-            "title": title,
-            "primary_category": pieces[0]["category"],
-            "primary_subcategory": pieces[0]["subcategory"],
-            "contains_categories": sorted({p["category"] for p in pieces}),
-            "contains_subcategories": sorted({p["subcategory"] for p in pieces}),
-            "render_type": "curated_lookbook",  # HONEST! NEVER fakes ai_model!
-            "image": pieces[0]["image"],
-            "total_price": sum(p["price"] for p in pieces),
-            "piece_count": len(pieces),
-            "store_count": len({p["domain"] for p in pieces}),
-            "hotspots": hs,
-            "pieces": pieces,
-            "style_tier": tier,
-            "has_saree": bool(is_saree),
-            "scene_label": "Midnight Royal Lookbook",
-        })
-
-    return {
-        "date": target_date,
-        "label": day_label,
-        "short_label": short_label,
-        "outfit_count": len(outfits),
-        "saree_count": sum(1 for o in outfits if o.get("has_saree")),
-        "outfits": outfits,
-    }
-
-
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dry-run", action="store_true", help="Do not write JSON changes to disk")
-    ap.add_argument("--test-date", default="", help="Simulate curating a specific YYYY-MM-DD (IST) date")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--test-date", default="")
     args = ap.parse_args()
 
     if not INDEX_FILE.exists() or not SOURCES_FILE.exists():
@@ -453,14 +258,13 @@ def main() -> int:
     now_ist = datetime.now(IST)
     today_str = args.test_date.strip() or now_ist.strftime("%Y-%m-%d")
     min_keep = (datetime.strptime(today_str, "%Y-%m-%d") - timedelta(days=30)).strftime("%Y-%m-%d")
-    log(f"START auto_drop.py | date_ist={today_str} | dry_run={args.dry_run}")
+    log(f"START auto_drop.py (AI-MODEL QUEUE-FIRST, ZERO GRIDS!) | date_ist={today_str} | dry_run={args.dry_run}")
 
     idx = json.loads(INDEX_FILE.read_text(encoding="utf-8"))
     cfg = json.loads(SOURCES_FILE.read_text(encoding="utf-8"))
     blocked_set = {str(x).lower() for x in json.loads(BLOCKED_FILE.read_text(encoding="utf-8")).get("blocked", [])} if BLOCKED_FILE.exists() else set()
     cooldown_set = {str(x).lower() for x in json.loads(TREND_COOLDOWN_FILE.read_text(encoding="utf-8")).get("cooldown_ids", [])} if TREND_COOLDOWN_FILE.exists() else set()
     tdoc = json.loads(ACTIVE_TRENDS_FILE.read_text(encoding="utf-8")) if ACTIVE_TRENDS_FILE.exists() else {}
-    trend_clusters = tdoc.get("active_clusters", [])
     fading_pats = [re.compile(p, re.I) for p in tdoc.get("fading_patterns", [])]
 
     cats = idx.get("categories", [])
@@ -485,10 +289,83 @@ def main() -> int:
                     seen_urls.add(base_url(s["url"]))
 
     drops_doc = json.loads(DROPS_FILE.read_text(encoding="utf-8")) if DROPS_FILE.exists() else {"drops_by_date": [], "outfits": []}
-    date_groups = [g for g in (drops_doc.get("drops_by_date") or []) if g.get("date", "") >= min_keep]
+    # Strip any legacy grid collages (`curated_lookbook`) permanently & never show future dates early!
+    date_groups = []
+    for g in (drops_doc.get("drops_by_date") or []):
+        gd = g.get("date", "")
+        if gd < min_keep or gd > today_str:
+            continue
+        ai_only = [o for o in (g.get("outfits") or []) if o.get("render_type") == "ai_model"]
+        if ai_only:
+            g["outfits"] = ai_only
+            g["outfit_count"] = len(ai_only)
+            date_groups.append(g)
     date_groups.sort(key=lambda g: g.get("date", ""), reverse=True)
 
-    # Step 1: FAST rotating live link check (latest 7 days of drops + 50 rotating catalog items ONLY!)
+    # Step 1: Queue Release Check (Priority #1!)
+    today_group = next((g for g in date_groups if g.get("date") == today_str), None)
+    released_from_queue = False
+    q_meta_file = QUEUE_META_DIR / f"{today_str}.json"
+    q_img_dir = QUEUE_IMG_DIR / today_str
+
+    if (not today_group or len(today_group.get("outfits") or []) < DAILY_DROP_COUNT) and q_meta_file.exists() and q_img_dir.exists():
+        log(f"Step 1: Found pre-rendered AI-model queue for {today_str}!")
+        q_group = json.loads(q_meta_file.read_text(encoding="utf-8"))
+        q_outfits = [o for o in (q_group.get("outfits") or []) if o.get("render_type") == "ai_model"]
+        dst_img_dir = DROPS_DIR / today_str
+        if not args.dry_run:
+            dst_img_dir.mkdir(parents=True, exist_ok=True)
+        verified_outfits = []
+        for idx_o, o in enumerate(q_outfits[:DAILY_DROP_COUNT], start=1):
+            fname = f"drop-{idx_o:02d}.jpg"
+            src_img = q_img_dir / fname
+            if not src_img.exists():
+                log(f"  [SKIP] Missing queued image: {src_img}")
+                continue
+            if not args.dry_run:
+                shutil.copy2(src_img, dst_img_dir / fname)
+            o["image"] = f"/drops/{today_str}/{fname}"
+            o["date"] = today_str
+            # Live-verify each piece's INR price quickly
+            with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
+                res_list = list(ex.map(lambda p: check_live_variant(p.get("url", "")), o.get("pieces", [])))
+            for p, (ok, lp, vid, _) in zip(o.get("pieces", []), res_list):
+                p["drop_date"] = today_str
+                if ok and lp:
+                    p["price"] = lp
+                    if vid:
+                        p["url"] = f"{base_url(p['url'])}?variant={vid}"
+            o["total_price"] = sum(int(p.get("price") or 0) for p in o.get("pieces", []))
+            verified_outfits.append(o)
+
+        if len(verified_outfits) == DAILY_DROP_COUNT:
+            q_group["outfits"] = verified_outfits
+            q_group["outfit_count"] = len(verified_outfits)
+            date_groups = [q_group] + [g for g in date_groups if g.get("date") != today_str]
+            date_groups.sort(key=lambda g: g.get("date", ""), reverse=True)
+            released_from_queue = True
+            if not args.dry_run:
+                shutil.rmtree(q_img_dir, ignore_errors=True)
+                q_meta_file.unlink(missing_ok=True)
+            log(f"Step 1 done: RELEASED {len(verified_outfits)}/5 AI-model outfits from queue for {today_str}!")
+        else:
+            print(f"::warning:: Queued AI-model drop for {today_str} was incomplete ({len(verified_outfits)}/5) — keeping latest clean ai_model day.")
+    elif not today_group or len(today_group.get("outfits") or []) < DAILY_DROP_COUNT:
+        print(f"::warning:: AI-model drop queue is empty for {today_str} — run Antigravity batch generator to queue next week's Gen Z looks! (Zero grid collages generated.)")
+    else:
+        log(f"Step 1: {today_str} already has {len(today_group['outfits'])}/5 true ai_model outfits — preserving intact!")
+
+    # Warn if <= 2 upcoming days remain in queue!
+    if QUEUE_META_DIR.exists():
+        upcoming = sorted(
+            f.stem for f in QUEUE_META_DIR.glob("*.json")
+            if re.match(r"^\d{4}-\d{2}-\d{2}$", f.stem) and f.stem > today_str
+        )
+        log(f"Queue status: {len(upcoming)} upcoming day(s) staged -> {upcoming}")
+        if len(upcoming) <= 2:
+            print(f"::warning:: Only {len(upcoming)} day(s) left in frontend/automation/queue/ ({upcoming}) — queue next week's AI-model Gen Z outfits soon!")
+
+    # Step 2: Fast rotating live link check (latest 7 days of drops + 50 catalog sample)
     recent_drop_urls = {
         base_url(p.get("url", ""))
         for g in date_groups[:7]
@@ -497,12 +374,9 @@ def main() -> int:
         if p.get("url")
     }
     all_cat_refs = [(cs, i, (it.get("items") or [{}])[0].get("url", "")) for cs, lst in shards.items() for i, it in enumerate(lst)]
-    day_seed = int(today_str.replace("-", ""))
-    rng = random.Random(day_seed)
+    rng = random.Random(int(today_str.replace("-", "")))
     rotating_sample = rng.sample(all_cat_refs, min(ROTATING_VERIFY_COUNT, len(all_cat_refs)))
     verify_targets = list({u for _, _, u in rotating_sample if u} | {u for u in recent_drop_urls if u})
-    log(f"Step 1: Live-verifying {len(verify_targets)} rotating URLs (7d drops + {len(rotating_sample)} catalog sample) with {MAX_WORKERS} workers...")
-
     dead_urls: set[str] = set()
     live_prices: dict[str, tuple[int, str]] = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
@@ -510,7 +384,7 @@ def main() -> int:
         for fut in concurrent.futures.as_completed(fut_map):
             u = fut_map[fut]
             try:
-                ok, lp, vid, tag = fut.result()
+                ok, lp, vid, _ = fut.result()
                 bu = base_url(u)
                 if not ok and bu not in recent_drop_urls:
                     dead_urls.add(bu)
@@ -523,8 +397,7 @@ def main() -> int:
     for cs in list(shards):
         kept = []
         for it in shards[cs]:
-            u = (it.get("items") or [{}])[0].get("url", "")
-            bu = base_url(u)
+            bu = base_url((it.get("items") or [{}])[0].get("url", ""))
             if bu in dead_urls:
                 pruned_dead += 1
                 continue
@@ -536,16 +409,16 @@ def main() -> int:
                     it["items"][0]["url"] = f"{bu}?variant={vid}"
             kept.append(it)
         shards[cs] = kept
-    log(f"Step 1 done: pruned_dead={pruned_dead} | refreshed_prices={len(live_prices)}")
+    log(f"Step 2 done: verified={len(verify_targets)} | pruned_dead={pruned_dead} | refreshed={len(live_prices)}")
 
-    # Step 2: Fast category top-up (<= DAILY_MAX_ADD = 12 fresh items from open Tier-1 INR Shopify feeds)
+    # Step 3: Fast category top-up (<= DAILY_MAX_ADD = 12 fresh items/day into the 7 closet shards)
     inr_cache: dict[str, bool] = {}
     added = added_w = added_i = 0
     sources = [s for s in cfg.get("sources", []) if dom_of(s.get("base_url", "")) not in WAF_SKIP_DOMAINS]
     rng.shuffle(sources)
     checked_src = 0
     for src in sources:
-        if added >= DAILY_MAX_ADD or checked_src >= 14:
+        if added >= DAILY_MAX_ADD or checked_src >= 12:
             break
         checked_src += 1
         burl = src["base_url"].rstrip("/")
@@ -561,7 +434,6 @@ def main() -> int:
         else:
             fp = "/products.json?limit=40"
             used_col = "women-only-store"
-
         st, data = http_json(f"{burl}{fp}", timeout=HTTP_TIMEOUT)
         prods = (data or {}).get("products") or [] if st == 200 else []
         picked = 0
@@ -579,8 +451,7 @@ def main() -> int:
             t_check = f"{title} {ptype} {handle.replace('-', ' ')}"
             if BLOCK_RE.search(t_check) or SKINNY_DATED_RE.search(t_check):
                 continue
-            t_lc = title.lower()
-            if any(fp_pat.search(t_lc) for fp_pat in fading_pats):
+            if any(fp_pat.search(title.lower()) for fp_pat in fading_pats):
                 continue
             if gtype == "MIXED_GENDER_STORE" and AMBIG_RE.search(f"{title} {ptype}"):
                 if not WOMEN_PROOF_RE.search(f"{title} {ptype} {used_col.replace('-', ' ')}"):
@@ -592,7 +463,7 @@ def main() -> int:
                 continue
             if cls[0] == "indian-wear" and added_i >= max(1, (added_w + 1) // 3):
                 continue
-            if re.search(r"\bblouse\b", t_lc):
+            if re.search(r"\bblouse\b", title.lower()):
                 continue
             av = next((v for v in (p.get("variants") or []) if v.get("available") and 250 <= float(v.get("price") or 0) <= MAX_PRICE and not YOUTH_RE.search(str(v.get("title") or ""))), None)
             if not av or not p.get("images"):
@@ -604,12 +475,11 @@ def main() -> int:
             if not ok or not lp:
                 continue
             cs, ss = cls
-            var_url = f"{url}?variant={vid}" if vid else url
             shards[cs].append({
                 "slug": slug, "t": title, "b": [src["name"]], "p": lp,
                 "c": cs, "sc": ss, "cl": cat_labels.get(cs, cs), "scl": sub_labels.get(ss, ss),
                 "addedAt": now_ist.isoformat(), "img": cdn_width(img, 1000), "trendStage": "NOW", "fabric": "", "note": "",
-                "items": [{"pin": "01", "name": title, "brand": src["name"], "variant": str(av.get("title") or "Standard"), "price": lp, "url": var_url, "image": cdn_width(img, 1000)}],
+                "items": [{"pin": "01", "name": title, "brand": src["name"], "variant": str(av.get("title") or "Standard"), "price": lp, "url": f"{url}?variant={vid}" if vid else url, "image": cdn_width(img, 1000)}],
             })
             seen_urls.add(bpu)
             seen_imgs.add(img.split("?")[0].lower())
@@ -621,27 +491,9 @@ def main() -> int:
                 added_w += 1
             elif cs == "indian-wear":
                 added_i += 1
-    log(f"Step 2 done: +{added} fresh items (W={added_w}, I={added_i}) from {checked_src} fast stores")
+    log(f"Step 3 done: +{added} fresh items (W={added_w}, I={added_i})")
 
-    # Step 3: Ensure TODAY's IST date has 5 complete outfits (₹0 free `curated_lookbook` mode when missing!)
-    used_drop_urls = {base_url(p.get("url", "")) for g in date_groups for o in g.get("outfits", []) for p in o.get("pieces", []) if p.get("url")}
-    weekly_sarees_used = sum(1 for g in date_groups[:7] for o in g.get("outfits", []) if o.get("has_saree"))
-    today_group = next((g for g in date_groups if g.get("date") == today_str), None)
-    created_today = False
-    if not today_group or len(today_group.get("outfits") or []) < DAILY_DROP_COUNT:
-        new_group = curate_free_lookbook_day(today_str, shards, used_drop_urls, weekly_sarees_used, rng)
-        date_groups = [new_group] + [g for g in date_groups if g.get("date") != today_str]
-        date_groups.sort(key=lambda g: g.get("date", ""), reverse=True)
-        created_today = True
-        log(f"Step 3: Created {len(new_group['outfits'])} FREE `curated_lookbook` outfits for {today_str} IST!")
-        for o in new_group["outfits"]:
-            stores_s = ", ".join(f"{p['brand']} ₹{p['price']}" for p in o["pieces"])
-            log(f"  -> {o['id']}: {o['title']} | ₹{o['total_price']} | {stores_s}")
-    else:
-        rtypes = Counter(o.get("render_type") for o in today_group.get("outfits", []))
-        log(f"Step 3: {today_str} already has {len(today_group['outfits'])} outfits ({dict(rtypes)}) — preserving intact!")
-
-    # Rolling 30-day local-image cleanup
+    # Rolling 30-day local-image cleanup (never delete queue/)
     if not args.dry_run and DROPS_DIR.exists():
         for sub_dir in DROPS_DIR.iterdir():
             if sub_dir.is_dir() and re.match(r"^\d{4}-\d{2}-\d{2}$", sub_dir.name) and sub_dir.name < min_keep:
@@ -651,6 +503,30 @@ def main() -> int:
     drop_date_by_url = {base_url(p.get("url", "")): str(o.get("date") or today_str) for o in active_outfits for p in o.get("pieces", []) if p.get("url")}
 
     if not args.dry_run:
+        # Auto-sync every released drop piece into its exact single category shard
+        for o in active_outfits:
+            ds = str(o.get("date") or today_str)
+            for p in o.get("pieces", []):
+                cs, ss = p.get("category", ""), p.get("subcategory", "")
+                pu = str(p.get("url") or "")
+                bu = base_url(pu)
+                imk = str(p.get("image") or "").split("?")[0].lower()
+                if cs not in shards or not bu or bu in seen_urls or (imk.startswith("https://") and imk in seen_imgs):
+                    continue
+                shards[cs].append({
+                    "slug": str(p.get("id") or f"drop-{abs(hash(bu))}"), "t": str(p.get("title") or p.get("short_title") or ""),
+                    "b": [str(p.get("brand") or "")], "p": int(p.get("price") or 0),
+                    "c": cs, "sc": ss, "cl": cat_labels.get(cs, cs), "scl": sub_labels.get(ss, ss),
+                    "addedAt": ds, "drop_date": ds, "img": cdn_width(str(p.get("image") or ""), 1000),
+                    "trendStage": "NOW", "fabric": "", "note": "",
+                    "items": [{"pin": "01", "name": str(p.get("title") or ""), "brand": str(p.get("brand") or ""),
+                               "variant": str(p.get("variant") or "Standard"), "price": int(p.get("price") or 0),
+                               "url": pu, "image": cdn_width(str(p.get("image") or ""), 1000)}],
+                })
+                seen_urls.add(bu)
+                if imk.startswith("https://"):
+                    seen_imgs.add(imk)
+
         drops_doc["date"] = date_groups[0]["date"] if date_groups else today_str
         drops_doc["generated_at"] = now_ist.isoformat()
         drops_doc["drops_by_date"] = date_groups
@@ -687,7 +563,7 @@ def main() -> int:
         idx["updatedAt"], idx["totalCount"], idx["categoryCounts"] = today_str, len(all_lite), dict(cat_counts)
         INDEX_FILE.write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
-    log(f"DONE in {time.monotonic()-T0:.1f}s | created_today={created_today} | +{added} items | pruned_dead={pruned_dead} | drops={len(active_outfits)} | groups={len(date_groups)}")
+    log(f"DONE in {time.monotonic()-T0:.1f}s | released_from_queue={released_from_queue} | +{added} items | pruned_dead={pruned_dead} | active_ai_model_days={len(date_groups)}")
     return 0
 
 
